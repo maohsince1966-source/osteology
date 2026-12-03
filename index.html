@@ -1,0 +1,2918 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>🦴 骨学マスター（構造・手足根骨隣接マップ・国試過去問25問付き）</title>
+  <style>
+    :root {
+      --bg: #f0f9ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --text-sub: #334155;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+
+      /* テーマ：ティール〜オーシャンブルー */
+      --teal: #0f766e;
+      --teal-light: #f0fdfa;
+      --teal-border: #99f6e4;
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --primary-light: #e0f2fe;
+      --primary-border: #7dd3fc;
+
+      /* 国試ゴールド */
+      --gold: #d97706;
+      --gold-dark: #92400e;
+      --gold-bg: #fef3c7;
+      --gold-border: #f59e0b;
+
+      /* ステータス */
+      --success: #16a34a;
+      --success-light: #dcfce7;
+      --success-border: #86efac;
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
+      --danger-border: #fca5a5;
+      --warning: #ea580c;
+      --warning-light: #fff7ed;
+      --warning-border: #fdba74;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding: 12px 12px 24px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ヘッダー */
+    .hero-header {
+      background: linear-gradient(135deg, #0f766e 0%, #0284c7 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(15, 118, 110, 0.25);
+    }
+
+    h1 { font-size: 1.18rem; font-weight: 900; margin: 0; letter-spacing: -0.02em; }
+    .header-sub { font-size: 0.7rem; opacity: 0.94; font-weight: 700; display: block; margin-top: 2px; }
+
+    .sound-btn {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 20px;
+      padding: 6px 12px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #ffffff;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* 画面・共通UI */
+    .screen { display: none; flex-direction: column; gap: 11px; flex: 1; }
+    .screen.active { display: flex; }
+
+    .section-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+      border: 1px solid var(--border-light);
+    }
+
+    .section-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin: 0 0 9px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .primary-btn {
+      background: linear-gradient(135deg, #0f766e, #0284c7);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 0.93rem;
+      font-weight: 800;
+      cursor: pointer;
+      width: 100%;
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.25);
+    }
+    .primary-btn:active:not(:disabled) { transform: scale(0.98); }
+    .primary-btn:disabled { background: #94a3b8; box-shadow: none; cursor: not-allowed; opacity: 0.7; }
+
+    .weak-btn {
+      background: var(--warning-light);
+      color: var(--warning);
+      border: 2px solid var(--warning);
+      border-radius: 12px;
+      padding: 11px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .secondary-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    /* 国試過去問ゴールドバナー */
+    .kokushi-banner-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      border: none;
+      border-radius: 14px;
+      padding: 11px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 900;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.28);
+      text-align: left;
+    }
+    .kokushi-banner-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; }
+    .kokushi-banner-left { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .kokushi-banner-sub { font-size: 0.7rem; font-weight: 800; background: rgba(255,255,255,0.24); padding: 2px 8px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.45); }
+    .kokushi-mini-track { width: 100%; height: 6px; background: rgba(255,255,255,0.3); border-radius: 999px; overflow: hidden; }
+    .kokushi-mini-fill { height: 100%; background: #ffffff; border-radius: 999px; transition: width 0.3s ease; }
+
+    /* 1段4等分タブ */
+    .game-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 14px;
+    }
+    .game-tab-btn {
+      background: transparent;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 2px;
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .game-tab-btn.active { background: var(--card); color: var(--primary-dark); box-shadow: 0 2px 6px rgba(15,23,42,0.08); }
+    .tab-icon { font-size: 1rem; line-height: 1.1; }
+    .tab-label { font-size: 0.65rem; font-weight: 800; white-space: nowrap; }
+
+    .tab-panel { display: none; flex-direction: column; gap: 11px; }
+    .tab-panel.active { display: flex; }
+
+    /* サブ4ボタン */
+    .sub-pills-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 12px;
+    }
+    .sub-pill-btn {
+      background: transparent;
+      border: none;
+      border-radius: 9px;
+      padding: 8px 2px;
+      font-size: 0.69rem;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .sub-pill-btn.active { background: var(--card); color: var(--teal); box-shadow: 0 1px 4px rgba(15,23,42,0.08); }
+
+    /* 図解ステージ */
+    .svg-stage-card {
+      background: var(--card);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      box-shadow: 0 2px 6px rgba(15,23,42,0.05);
+    }
+
+    .svg-box {
+      background: #fcfcfb;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 6px;
+      overflow: hidden;
+    }
+    .svg-box svg { display: block; width: 100%; height: auto; user-select: none; }
+
+    .tap-part { cursor: pointer; transition: opacity 0.15s, filter 0.15s; }
+    .tap-part:hover { opacity: 0.88; }
+
+    .toggle-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .toggle-row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .toggle-row-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+
+    .mode-pill-btn {
+      background: #f8fafc;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 4px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+      text-align: center;
+    }
+    .mode-pill-btn.active { background: var(--teal-light); border-color: var(--teal); color: var(--teal); }
+    .mode-pill-btn.active-blue { background: var(--primary-light); border-color: var(--primary); color: var(--primary-dark); }
+
+    .toolbar-inline {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .mini-toggle {
+      background: #f1f5f9;
+      border: 1.5px solid var(--border);
+      color: var(--text-sub);
+      border-radius: 20px;
+      padding: 4px 10px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .mini-toggle.on { background: var(--primary-light); border-color: var(--primary); color: var(--primary-dark); }
+
+    .detail-card {
+      background: #f8fafc;
+      border: 1.5px solid var(--border-light);
+      border-left: 4px solid var(--teal);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.79rem;
+      line-height: 1.55;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .detail-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .detail-title { font-size: 0.94rem; font-weight: 900; color: var(--text); }
+    .pill-tag {
+      font-size: 0.69rem;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 20px;
+      background: var(--teal-light);
+      color: var(--teal);
+      border: 1px solid var(--teal-border);
+    }
+
+    /* 骨代謝ミニカード */
+    .meta-box {
+      background: #f0fdfa;
+      border: 1px solid var(--teal-border);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .meta-title { font-size: 0.76rem; font-weight: 900; color: var(--teal); }
+    .meta-btn {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 2px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--text-sub);
+      cursor: pointer;
+    }
+    .meta-btn.active { background: var(--teal); border-color: var(--teal); color: #ffffff; }
+    .meta-desc { font-size: 0.77rem; line-height: 1.5; color: var(--text); background: #ffffff; border-radius: 9px; padding: 8px 10px; border: 1px solid var(--border-light); }
+
+    /* コース選択・記録ピル */
+    .mode-list { display: flex; flex-direction: column; gap: 8px; }
+    .select-btn {
+      background: #f8fafc;
+      border: 2px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 12px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .select-btn.selected { background: var(--primary-light); border-color: var(--primary); color: var(--primary-dark); }
+    .select-btn-left { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .select-btn .sub { font-size: 0.7rem; font-weight: 600; color: var(--muted); }
+    .record-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 9px;
+      background: #e2e8f0;
+      color: var(--muted);
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .record-pill.has-record { background: #ffffff; border: 1px solid var(--primary-border); color: var(--text); }
+    .mini-rank { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 5px; font-size: 0.7rem; font-weight: 900; }
+    .rank-S { background: var(--gold-bg); color: var(--gold); border: 1px solid var(--gold-border); }
+    .rank-A { background: var(--primary-light); color: var(--primary); border: 1px solid var(--primary-border); }
+    .rank-B { background: var(--success-light); color: var(--success); border: 1px solid var(--success-border); }
+
+    .intro-box {
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 0.79rem;
+      color: #0c4a6e;
+      line-height: 1.55;
+    }
+    .best-record { font-size: 0.76rem; font-weight: 700; color: var(--muted); text-align: center; }
+
+    /* プレイ共通 */
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      border: 1px solid var(--border-light);
+      font-variant-numeric: tabular-nums;
+    }
+    .combo-badge { color: var(--gold); }
+    .miss-badge { color: var(--danger); }
+
+    .progress-track { width: 100%; height: 8px; background: #cbd5e1; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #0f766e, #0284c7); border-radius: 999px; transition: width 0.25s ease; }
+
+    .hint-toast {
+      min-height: 56px;
+      background: var(--danger-light);
+      border: 1px solid var(--danger-border);
+      color: #991b1b;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      opacity: 0;
+      transition: opacity 0.2s;
+      line-height: 1.45;
+    }
+    .hint-toast.show { opacity: 1; }
+    .hint-toast.ok-toast { background: var(--success-light); border-color: var(--success-border); color: #166534; }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .shake { animation: shake 0.36s ease-in-out; }
+
+    /* 図クイズ */
+    .quiz-banner {
+      background: linear-gradient(135deg, #0f766e, #0284c7);
+      color: #ffffff;
+      border-radius: 13px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+    .quiz-banner-q { font-size: 0.94rem; font-weight: 900; line-height: 1.45; }
+    .quiz-banner-sub { font-size: 0.71rem; opacity: 0.92; margin-top: 3px; font-weight: 700; }
+
+    /* マッチング */
+    .board { display: grid; grid-template-columns: 0.92fr 1.33fr; gap: 9px; flex: 1; align-content: start; }
+    .column { display: flex; flex-direction: column; gap: 9px; }
+    .col-header { font-size: 0.72rem; text-align: center; color: var(--muted); font-weight: 800; }
+    .match-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.81rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.25s;
+      user-select: none;
+      line-height: 1.32;
+    }
+    .match-card.answer-card { font-size: 0.73rem; font-weight: 700; }
+    .match-card.selected { border-color: var(--primary); background: var(--primary-light); color: var(--primary-dark); transform: scale(1.02); }
+    .match-card.correct { border-color: var(--success); background: var(--success-light); color: var(--success); opacity: 0; pointer-events: none; }
+    .match-card.wrong { border-color: var(--danger); background: var(--danger-light); color: var(--danger); animation: shake 0.35s; }
+
+    /* 仕分け */
+    .question-stage { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 13px; }
+    .prompt-card {
+      background: var(--card);
+      border: 2px solid var(--border-light);
+      border-radius: 18px;
+      padding: 24px 16px 26px;
+      min-height: 175px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 5px 14px rgba(15,23,42,0.06);
+    }
+    .prompt-card.flash-ok { background: var(--success-light); border-color: var(--success); }
+    .prompt-card.flash-ng { background: var(--danger-light); border-color: var(--danger); animation: shake 0.36s; }
+    .category-pill { background: #f1f5f9; color: var(--muted); font-size: 0.72rem; font-weight: 800; padding: 3px 11px; border-radius: 20px; margin-bottom: 10px; border: 1px solid var(--border-light); }
+    .prompt-text { font-size: 1.04rem; font-weight: 900; color: var(--text); line-height: 1.5; }
+
+    .choice-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .choice-row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .choice-btn {
+      border-radius: 14px;
+      padding: 15px 6px;
+      min-height: 86px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      font-weight: 900;
+      text-align: center;
+    }
+    .choice-btn.btn-true { background: var(--success-light); border: 2.5px solid var(--success); color: #15803d; }
+    .choice-btn.btn-false { background: var(--danger-light); border: 2.5px solid var(--danger); color: #b91c1c; }
+    .choice-btn.btn-c1 { background: #e0f2fe; border: 2px solid #0284c7; color: #0369a1; }
+    .choice-btn.btn-c2 { background: #f0fdfa; border: 2px solid #0f766e; color: #0f766e; }
+    .choice-btn.btn-c3 { background: #fef3c7; border: 2px solid #d97706; color: #92400e; }
+    .choice-main { font-size: 0.92rem; }
+    .choice-sub { font-size: 0.66rem; font-weight: 700; opacity: 0.85; }
+    .key-guide { text-align: center; font-size: 0.69rem; color: var(--muted); font-weight: 600; }
+
+    /* まとめ図鑑（横書き崩れ防止） */
+    .rules-stack { display: flex; flex-direction: column; gap: 8px; }
+    .rule-card {
+      display: block;
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--teal);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      line-height: 1.65;
+    }
+    .rule-title { display: block; color: var(--teal); font-size: 0.82rem; font-weight: 900; margin-bottom: 4px; }
+    .rule-body { display: block; line-height: 1.72; color: var(--text-sub); }
+    .rule-body strong { display: inline; color: var(--primary-dark); font-weight: 900; }
+
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 10px; border: 1px solid var(--border-light); }
+    .cheat-table { width: 100%; min-width: 470px; border-collapse: collapse; font-size: 0.72rem; line-height: 1.44; background: var(--card); }
+    .cheat-table th, .cheat-table td { padding: 7px 7px; border-bottom: 1px solid var(--border-light); text-align: left; vertical-align: top; }
+    .cheat-table thead th { background: #f1f5f9; font-weight: 900; }
+    .cheat-table td.cell-head { font-weight: 900; background: #f8fafc; white-space: nowrap; }
+    .cheat-table tr:last-child td { border-bottom: none; }
+
+    .search-input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); font-size: 0.84rem; background: #f8fafc; margin-bottom: 8px; outline: none; }
+    .filter-chips { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 9px; }
+    .filter-chip { background: #f8fafc; border: 1px solid var(--border); color: var(--muted); border-radius: 20px; padding: 5px 10px; font-size: 0.7rem; font-weight: 800; cursor: pointer; }
+    .filter-chip.active { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+
+    .cheat-list { display: flex; flex-direction: column; gap: 7px; }
+    .cheat-item { background: var(--card); border: 1px solid var(--border-light); border-radius: 10px; padding: 9px 11px; font-size: 0.77rem; display: flex; flex-direction: column; gap: 3px; }
+    .cheat-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .cheat-name { font-size: 0.88rem; font-weight: 900; }
+    .cat-tag { font-size: 0.64rem; font-weight: 800; padding: 2px 7px; border-radius: 20px; background: var(--primary-light); color: var(--primary-dark); }
+
+    .group-card { background: var(--teal-light); border: 1.5px dashed var(--teal); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; font-size: 0.79rem; }
+    .group-card:last-child { margin-bottom: 0; }
+    .group-q { font-weight: 800; margin-bottom: 6px; }
+    .toggle-answer-btn { background: #ffffff; border: 1px solid var(--teal); color: var(--teal); border-radius: 8px; padding: 5px 11px; font-size: 0.76rem; font-weight: 800; cursor: pointer; }
+    .group-ans { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--teal-border); color: #134e4a; line-height: 1.52; }
+    .group-ans.open { display: block; }
+
+    /* リザルト */
+    .result-hero { text-align: center; padding: 15px; background: var(--card); border-radius: 14px; border: 1px solid var(--border-light); }
+    .new-record-badge { display: inline-block; background: var(--gold-bg); color: var(--gold); border: 1px solid var(--gold-border); font-size: 0.74rem; font-weight: 800; padding: 3px 10px; border-radius: 20px; margin-bottom: 5px; }
+    .rank-badge { display: inline-block; font-size: 2.8rem; font-weight: 900; line-height: 1.05; margin: 4px 0; }
+    .rank-badge.S { color: #d97706; }
+    .rank-badge.A { color: #0284c7; }
+    .rank-badge.B { color: #16a34a; }
+    .stats-row { display: flex; justify-content: space-around; margin-top: 10px; padding-top: 10px; border-top: 1px solid #f1f5f9; font-size: 0.78rem; color: var(--muted); }
+    .stats-row strong { display: block; font-size: 0.98rem; color: var(--text); margin-top: 2px; }
+    .review-item { border-bottom: 1px solid var(--border-light); padding: 8px 0; font-size: 0.78rem; line-height: 1.5; }
+    .review-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .review-name { font-weight: 900; font-size: 0.85rem; color: var(--danger); margin-bottom: 2px; }
+    .perfect-box { background: var(--success-light); border: 1px solid var(--success-border); color: #166534; border-radius: 12px; padding: 12px; text-align: center; font-size: 0.84rem; font-weight: 800; }
+
+    /* 国試オーバーレイ */
+    .kokushi-overlay { position: fixed; inset: 0; background: var(--bg); z-index: 1000; display: none; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    .kokushi-overlay.open { display: block; }
+    .kokushi-inner { max-width: 680px; margin: 0 auto; min-height: 100vh; padding: 14px 12px 28px; display: flex; flex-direction: column; gap: 12px; }
+    .kokushi-view { display: none; flex-direction: column; gap: 12px; flex: 1; }
+    .kokushi-view.active { display: flex; }
+
+    .kokushi-hero-card { background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); border: 2px solid #f59e0b; border-radius: 16px; padding: 15px; display: flex; flex-direction: column; gap: 9px; }
+    .kokushi-hero-title { font-size: 1rem; font-weight: 900; color: #92400e; margin: 0; }
+    .kokushi-progress-row { display: flex; justify-content: space-between; font-size: 0.79rem; font-weight: 800; color: #92400e; }
+    .kokushi-progress-track { width: 100%; height: 10px; background: rgba(255,255,255,0.85); border-radius: 999px; overflow: hidden; border: 1px solid #fcd34d; }
+    .kokushi-progress-fill { height: 100%; background: linear-gradient(90deg, #f59e0b, #d97706); border-radius: 999px; transition: width 0.3s ease; }
+
+    .kokushi-course-btn {
+      width: 100%;
+      background: var(--card);
+      border: 2px solid var(--border-light);
+      border-radius: 13px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .kokushi-course-btn:disabled { opacity: 0.45; cursor: not-allowed; background: #f1f5f9; }
+    .kokushi-course-btn.primary-course { border-color: #f59e0b; background: #fffbeb; }
+    .kokushi-course-btn.weak-course { border-color: #ea580c; background: #fff7ed; }
+    .kokushi-course-main { font-size: 0.9rem; font-weight: 900; color: var(--text); display: block; }
+    .kokushi-course-sub { font-size: 0.71rem; font-weight: 700; color: var(--muted); display: block; margin-top: 2px; }
+
+    .kokushi-play-header { display: flex; justify-content: space-between; align-items: center; gap: 6px; background: var(--card); border: 1px solid var(--border-light); border-radius: 12px; padding: 9px 12px; font-size: 0.8rem; font-weight: 800; }
+    .kokushi-meta-group { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .kokushi-meta-badge { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; padding: 2px 8px; border-radius: 8px; font-size: 0.72rem; font-weight: 900; }
+    .kokushi-type-badge { padding: 2px 8px; border-radius: 8px; font-size: 0.7rem; font-weight: 900; }
+    .kokushi-type-badge.single { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; }
+    .kokushi-type-badge.multi { background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5; }
+
+    .kokushi-question-card { background: var(--card); border: 1px solid var(--border-light); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .kokushi-question-text { font-size: 0.96rem; font-weight: 800; line-height: 1.58; margin: 0; }
+    .kokushi-fig-box { background: #fcfcfb; border: 1px solid var(--border-light); border-radius: 10px; padding: 6px; }
+    .kokushi-fig-box svg { display: block; width: 100%; max-height: 260px; height: auto; }
+
+    .kokushi-choices-list { display: flex; flex-direction: column; gap: 8px; }
+    .kokushi-choice-btn {
+      width: 100%;
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .kokushi-choice-btn:disabled { cursor: default; }
+    .kokushi-choice-num { width: 26px; height: 26px; border-radius: 50%; background: #f1f5f9; color: var(--muted); font-size: 0.78rem; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; border: 1px solid var(--border); }
+    .kokushi-choice-btn.selected { border-color: var(--primary); background: var(--primary-light); color: var(--primary-dark); }
+    .kokushi-choice-btn.selected .kokushi-choice-num { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+    .kokushi-choice-btn.is-correct { border-color: var(--success); background: var(--success-light); color: #166534; }
+    .kokushi-choice-btn.is-correct .kokushi-choice-num { background: var(--success); color: #ffffff; border-color: var(--success); }
+    .kokushi-choice-btn.is-wrong { border-color: var(--danger); background: var(--danger-light); color: #991b1b; }
+    .kokushi-choice-btn.is-wrong .kokushi-choice-num { background: var(--danger); color: #ffffff; border-color: var(--danger); }
+
+    .kokushi-explain-card { background: var(--card); border-radius: 14px; padding: 14px; border: 2px solid var(--border-light); display: none; flex-direction: column; gap: 10px; }
+    .kokushi-explain-card.open { display: flex; }
+    .kokushi-explain-card.ok { border-color: var(--success-border); background: #f0fdf4; }
+    .kokushi-explain-card.ng { border-color: var(--danger-border); background: #fef2f2; }
+    .kokushi-judge-title { font-size: 1.02rem; font-weight: 900; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .kokushi-judge-title.ok { color: #15803d; }
+    .kokushi-judge-title.ng { color: #b91c1c; }
+    .kokushi-multi-note { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; border-radius: 8px; padding: 6px 10px; font-size: 0.74rem; font-weight: 800; }
+    .kokushi-point-box { background: #ffffff; border-radius: 10px; padding: 10px 11px; border: 1px solid var(--border-light); font-size: 0.81rem; line-height: 1.54; }
+    .kokushi-next-btn { background: linear-gradient(135deg, #f59e0b, #d97706); color: #ffffff; border: none; border-radius: 12px; padding: 13px; font-size: 0.94rem; font-weight: 900; cursor: pointer; width: 100%; }
+
+    footer { text-align: center; padding: 20px 10px 8px; color: #64748b; font-size: 12px; margin-top: auto; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- ヘッダー -->
+    <header class="hero-header">
+      <div>
+        <h1>🦴 骨学マスター</h1>
+        <span class="header-sub">リアル骨SVG・手足根骨隣接マップ・国試過去問25問</span>
+      </div>
+      <button id="soundToggle" class="sound-btn" type="button">🔊 音 ON</button>
+    </header>
+
+    <!-- ==========================================
+         1. トップ画面
+         ========================================== -->
+    <section id="startScreen" class="screen active">
+      <!-- 国試過去問ゴールドバナー -->
+      <button id="kokushiEntryBtn" class="kokushi-banner-btn" type="button">
+        <div class="kokushi-banner-top">
+          <span class="kokushi-banner-left">
+            <span>🎓 国家試験 過去問モード（全25問・リアル図問題2問再現）</span>
+            <span id="kokushiEntryBadge" class="kokushi-banner-sub">クリア済 0 / 25問</span>
+          </span>
+          <span>▶</span>
+        </div>
+        <div class="kokushi-mini-track">
+          <div id="kokushiEntryMiniBar" class="kokushi-mini-fill" style="width: 0%;"></div>
+        </div>
+      </button>
+
+      <!-- 1段4等分タブ -->
+      <nav class="game-tabs" aria-label="学習モード切替">
+        <button id="tabVisualBtn" class="game-tab-btn active" type="button"><span class="tab-icon">🦴</span><span class="tab-label">図解＆クイズ</span></button>
+        <button id="tabMatchBtn" class="game-tab-btn" type="button"><span class="tab-icon">⚡</span><span class="tab-label">マッチング</span></button>
+        <button id="tabSortBtn" class="game-tab-btn" type="button"><span class="tab-icon">🎯</span><span class="tab-label">仕分け</span></button>
+        <button id="tabSummaryBtn" class="game-tab-btn" type="button"><span class="tab-icon">📖</span><span class="tab-label">まとめ図鑑</span></button>
+      </nav>
+
+      <!-- ==========================================
+           タブ①：🦴 図解＆クイズ（4サブモード）
+           ========================================== -->
+      <div id="panelVisual" class="tab-panel active">
+        <div class="sub-pills-4">
+          <button id="subLongBtn" class="sub-pill-btn active" type="button">🔬 長管骨</button>
+          <button id="subAdjBtn" class="sub-pill-btn" type="button">✋ 手足根骨</button>
+          <button id="subRegBtn" class="sub-pill-btn" type="button">🦴 部位別</button>
+          <button id="subQuizBtn" class="sub-pill-btn" type="button">🎯 図クイズ</button>
+        </div>
+
+        <!-- サブ1：🔬 長管骨の縦断面図解＆骨代謝 -->
+        <div id="longBoneView" class="svg-stage-card">
+          <div class="toggle-row-2">
+            <button id="ageChildBtn" class="mode-pill-btn active" type="button">👶 発育期（赤色骨髄・成長板）</button>
+            <button id="ageAdultBtn" class="mode-pill-btn" type="button">🧑 成人（黄色骨髄・骨端線）</button>
+          </div>
+          <div class="svg-box">
+            <svg id="longBoneSvg" viewBox="0 0 380 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="リアルな長管骨の縦断面図解"></svg>
+          </div>
+          <div id="longBoneDetail" class="detail-card"></div>
+
+          <!-- 骨代謝ミニ切替カード -->
+          <div class="meta-box">
+            <div class="meta-title">🔄 骨代謝＆骨化ミニ解説（4テーマ切替）</div>
+            <div class="toggle-row-4">
+              <button class="meta-btn active" type="button" data-meta="blast">骨芽細胞</button>
+              <button class="meta-btn" type="button" data-meta="clast">破骨細胞</button>
+              <button class="meta-btn" type="button" data-meta="load">荷重負荷</button>
+              <button class="meta-btn" type="button" data-meta="horm">ホルモン＆骨化</button>
+            </div>
+            <div id="metaDescBox" class="meta-desc"></div>
+          </div>
+        </div>
+
+        <!-- サブ2：✋ 手根骨＆🦶 足根骨「隣接ハイライトマップ」 -->
+        <div id="adjMapView" class="svg-stage-card" style="display:none;">
+          <div class="toggle-row-2">
+            <button id="adjHandBtn" class="mode-pill-btn active-blue" type="button">✋ 手根骨（8個・右手掌側）</button>
+            <button id="adjFootBtn" class="mode-pill-btn" type="button">🦶 足根骨（7個・右足背側）</button>
+          </div>
+          <div class="toolbar-inline">
+            <span>🟠 選択中 ／ 🟢 接している骨 ／ ⚪ 非隣接</span>
+            <button id="footLineToggle" class="mini-toggle on" type="button" style="display:none;">📍 ショパール・リスフラン線 ON</button>
+          </div>
+          <div class="svg-box">
+            <svg id="adjMapSvg" viewBox="0 0 380 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="リアルな手根骨・足根骨の隣接ハイライトマップ"></svg>
+          </div>
+          <div id="adjDetailCard" class="detail-card"></div>
+        </div>
+
+        <!-- サブ3：🦴 部位別解剖（上腕骨遠位部・頸椎・大腿骨） -->
+        <div id="regionView" class="svg-stage-card" style="display:none;">
+          <div class="toggle-row-3">
+            <button id="regHumBtn" class="mode-pill-btn active" type="button">💪 上腕骨遠位部</button>
+            <button id="regCervBtn" class="mode-pill-btn" type="button">🦒 頸椎(C1・2・7)</button>
+            <button id="regFemBtn" class="mode-pill-btn" type="button">🦵 大腿骨</button>
+          </div>
+          <div id="cervSubRow" class="toggle-row-3" style="display:none;">
+            <button id="cervC1Btn" class="mode-pill-btn active-blue" type="button">C1 環椎(上面)</button>
+            <button id="cervC2Btn" class="mode-pill-btn" type="button">C2 軸椎(側面)</button>
+            <button id="cervC7Btn" class="mode-pill-btn" type="button">C7 隆椎(上面)</button>
+          </div>
+          <div class="svg-box">
+            <svg id="regionSvg" viewBox="0 0 380 295" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="部位別骨解剖図解"></svg>
+          </div>
+          <div id="regionDetailCard" class="detail-card"></div>
+        </div>
+
+        <!-- サブ4：🎯 骨タップクイズ（2コース） -->
+        <div id="vQuizIntroView" style="display:none; flex-direction:column; gap:11px;">
+          <div class="section-card">
+            <p class="section-title">🎯 骨タップクイズを選ぶ（2コース・各8問）</p>
+            <div id="vQuizCourseList" class="mode-list"></div>
+          </div>
+          <div class="intro-box">
+            ラベルを隠したリアルな長管骨・上腕骨遠位部・手根骨・足根骨のSVG図上で、該当する部位を<strong>直接タップ</strong>して回答します！
+          </div>
+          <button id="startVQuizBtn" class="primary-btn" type="button">🎯 骨タップクイズをスタート！</button>
+          <div id="vQuizBestText" class="best-record"></div>
+        </div>
+      </div>
+
+      <!-- ==========================================
+           タブ②：⚡ マッチング
+           ========================================== -->
+      <div id="panelMatch" class="tab-panel">
+        <div class="section-card">
+          <p class="section-title">コースを選ぶ（全30ペア）</p>
+          <div id="matchCourseList" class="mode-list"></div>
+        </div>
+        <button id="startMatchBtn" class="primary-btn" type="button">マッチングをスタート！</button>
+        <button id="weakMatchBtn" class="weak-btn" type="button" style="display:none;">
+          🔥 弱点だけ復習（<span id="weakMatchCount">0</span>ペア）
+        </button>
+        <div id="matchBestText" class="best-record"></div>
+      </div>
+
+      <!-- ==========================================
+           タブ③：🎯 仕分け
+           ========================================== -->
+      <div id="panelSort" class="tab-panel">
+        <div class="section-card">
+          <p class="section-title">コースを選ぶ（2コース・計30問）</p>
+          <div id="sortCourseList" class="mode-list"></div>
+        </div>
+        <button id="startSortBtn" class="primary-btn" type="button">スピード仕分けをスタート！</button>
+        <button id="weakSortBtn" class="weak-btn" type="button" style="display:none;">
+          🔥 弱点だけ復習（<span id="weakSortCount">0</span>問）
+        </button>
+        <div id="sortBestText" class="best-record"></div>
+      </div>
+
+      <!-- ==========================================
+           タブ④：📖 まとめ図鑑
+           ========================================== -->
+      <div id="panelSummary" class="tab-panel">
+        <!-- ① 国試の5大鉄則 -->
+        <div class="section-card" style="padding:12px;">
+          <p class="section-title">① 骨学・国試の5大鉄則カード</p>
+          <div class="rules-stack">
+            <div class="rule-card">
+              <div class="rule-title">① 皮質骨（緻密質）vs 海綿骨</div>
+              <div class="rule-body">
+                <strong>皮質骨</strong>＝骨幹を構成・<strong>ハバース管</strong>（長軸）＆フォルクマン管（垂直）・表面を<strong>骨膜</strong>が覆う。<br>
+                <strong>海綿骨</strong>＝<strong>骨梁</strong>（蜂巣状）・ハバース管なし・骨膜なし。
+              </div>
+            </div>
+            <div class="rule-card">
+              <div class="rule-title">② 骨の成長・骨髄・軟骨の鉄則</div>
+              <div class="rule-body">
+                長軸成長＝<strong>成長軟骨板（骨端線）</strong> ／ 横軸成長＝<strong>骨膜</strong>（感覚神経に富む）。<br>
+                <strong>髄腔</strong>は長骨のみ（短骨になし）。発育期は<strong>赤色骨髄</strong>（造血）→成人長骨は<strong>黄色骨髄</strong>（脂肪化）。<strong>プロテオグリカン</strong>は骨より<strong>軟骨</strong>に豊富！
+              </div>
+            </div>
+            <div class="rule-card">
+              <div class="rule-title">③ 骨代謝＆骨化（膜性 vs 軟骨内）</div>
+              <div class="rule-body">
+                <strong>骨芽細胞</strong>（間葉系幹細胞由来）→骨形成→分化して<strong>骨細胞</strong>。<br>
+                <strong>破骨細胞</strong>（骨髄<strong>造血幹細胞</strong>由来）→骨吸収。荷重負荷で骨形成↑、PTH持続高値で骨吸収↑。<br>
+                <strong>膜性骨化</strong>＝頭蓋骨（頭蓋底除く）・鎖骨の一部 ／ <strong>軟骨内骨化</strong>＝四肢長骨・肋骨・手根骨。
+              </div>
+            </div>
+            <div class="rule-card">
+              <div class="rule-title">④ 手根骨8個の語呂と隣接ひっかけ</div>
+              <div class="rule-body">
+                近位列（橈→尺）：<strong>舟・月・三・豆</strong> ／ 遠位列（橈→尺）：<strong>大・小・有頭・有鉤</strong>（「父さん大小、とうこう（頭鉤）」）。<br>
+                頻出：<strong>月状骨</strong>は小菱形骨・大菱形骨・豆状骨と接しない！<strong>有頭骨</strong>は豆状骨と接しない！
+              </div>
+            </div>
+            <div class="rule-card">
+              <div class="rule-title">⑤ 足根骨7個と頸椎・大腿骨のツボ</div>
+              <div class="rule-body">
+                <strong>距骨</strong>＝踵骨・舟状骨と接する ／ <strong>立方骨</strong>＝第1（内側）楔状骨と接しない ／ <strong>リスフラン関節</strong>＝3楔状骨＋立方骨×中足骨底。<br>
+                <strong>環椎(C1)</strong>に椎体なし、<strong>C7棘突起</strong>は二分しない。大腿骨は<strong>前捻・前弯</strong>、大転子＞小転子（近位）。
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ② 骨の形状分類一覧表 -->
+        <div class="section-card" style="padding:12px;">
+          <p class="section-title">② 骨の形状分類一覧表</p>
+          <div class="table-scroll">
+            <table class="cheat-table">
+              <thead><tr><th>分類</th><th>特徴</th><th>代表例（国試頻出）</th></tr></thead>
+              <tbody>
+                <tr><td class="cell-head">長管骨（長骨）</td><td>骨幹に<strong>髄腔</strong>あり・骨端と骨幹</td><td>上腕骨・大腿骨・脛骨・<strong>中手骨・中足骨</strong></td></tr>
+                <tr><td class="cell-head">短骨</td><td><strong>髄腔なし</strong>・内部は海綿骨が豊富</td><td><strong>手根骨</strong>・足根骨（<strong>踵骨</strong>・距骨など）</td></tr>
+                <tr><td class="cell-head">扁平骨</td><td>板状で内臓保護・赤色骨髄が残る</td><td><strong>腸骨・肩甲骨</strong>・頭蓋冠・胸骨・肋骨</td></tr>
+                <tr><td class="cell-head">種子骨</td><td>腱の中に生じ滑車作用・摩擦軽減</td><td><strong>膝蓋骨・豆状骨</strong></td></tr>
+                <tr><td class="cell-head">不規則骨・含気骨</td><td>複雑な形／内部に空洞（副鼻腔等）</td><td>椎骨・下顎骨 ／ 上顎骨・前頭骨・蝶形骨・篩骨</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ③ 手根骨8個＆足根骨7個 隣接早見表 -->
+        <div class="section-card" style="padding:12px;">
+          <p class="section-title">③ 手根骨8個＆足根骨7個 隣接早見表</p>
+          <div class="table-scroll">
+            <table class="cheat-table">
+              <thead><tr><th>骨名</th><th>接している主な骨</th><th>国試ひっかけ（接しない等）</th></tr></thead>
+              <tbody>
+                <tr><td class="cell-head">舟状骨（手）</td><td>橈骨・月状骨・大/小菱形骨・有頭骨</td><td>三角骨・豆状骨とは接しない</td></tr>
+                <tr><td class="cell-head">月状骨</td><td>橈骨・舟状骨・三角骨・有頭骨（時に有鉤骨）</td><td><strong>小菱形骨・大菱形骨・豆状骨</strong>と非隣接</td></tr>
+                <tr><td class="cell-head">三角骨</td><td><strong>月状骨</strong>・豆状骨・有鉤骨</td><td>舟状骨・有頭骨とは接しない</td></tr>
+                <tr><td class="cell-head">豆状骨</td><td>三角骨のみ（掌側）</td><td>種子骨。有頭骨とは接しない</td></tr>
+                <tr><td class="cell-head">大菱形骨</td><td><strong>舟状骨</strong>・小菱形骨・第1/2中手骨</td><td>月状骨とは接しない</td></tr>
+                <tr><td class="cell-head">小菱形骨</td><td>舟状骨・大菱形骨・有頭骨・第2中手骨</td><td>月状骨とは接しない</td></tr>
+                <tr><td class="cell-head">有頭骨</td><td>舟状骨・月状骨・小菱形骨・有鉤骨・第2〜4中手骨</td><td><strong>豆状骨</strong>とは接しない</td></tr>
+                <tr><td class="cell-head">距骨（足）</td><td><strong>踵骨・舟状骨</strong>（＋脛骨・腓骨）</td><td>立方骨・楔状骨とは接しない</td></tr>
+                <tr><td class="cell-head">立方骨</td><td>踵骨・外側楔状骨・第4/5中足骨（一部舟状骨）</td><td><strong>第1（内側）楔状骨</strong>とは接しない</td></tr>
+                <tr><td class="cell-head">中間楔状骨</td><td><strong>舟状骨</strong>・内側/外側楔状骨・第2中足骨</td><td>距骨・踵骨とは接しない</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ④ 全30項目チートシート -->
+        <div class="section-card" style="padding:12px;">
+          <p class="section-title">
+            <span>④ 全30項目チートシート（検索・フィルタ）</span>
+            <span id="summaryCountText" style="color:var(--primary);">30項目</span>
+          </p>
+          <input id="summarySearch" class="search-input" type="search" placeholder="キーワード検索（例：ハバース管、月状骨、破骨細胞、環椎…）">
+          <div id="summaryFilters" class="filter-chips"></div>
+          <div id="cheatList" class="cheat-list"></div>
+        </div>
+
+        <!-- ⑤ グループ学習お題 -->
+        <div class="section-card" style="padding:12px;">
+          <p class="section-title">⑤ 授業内グループ学習お題（3問）</p>
+          <div id="summaryGroupTopics"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         2. プレイ画面（🎯 骨タップクイズ）
+         ========================================== -->
+    <section id="vQuizScreen" class="screen">
+      <div class="status-bar">
+        <span>⏱ <span id="vqTimer">0.0</span>秒</span>
+        <span>問題 <span id="vqProgress">1 / 8</span></span>
+        <span class="miss-badge">ミス <span id="vqMiss">0</span>回</span>
+      </div>
+      <div class="quiz-banner">
+        <div id="vqPrompt" class="quiz-banner-q">問題文</div>
+        <div class="quiz-banner-sub">図上の該当する骨・構造を直接タップしよう</div>
+      </div>
+      <div class="svg-stage-card">
+        <div class="svg-box"><svg id="vqSvg" viewBox="0 0 380 420" xmlns="http://www.w3.org/2000/svg"></svg></div>
+      </div>
+      <div id="vqToast" class="hint-toast"></div>
+      <button id="quitVqBtn" class="secondary-btn" type="button">タイトルに戻る</button>
+    </section>
+
+    <!-- ==========================================
+         3. プレイ画面（⚡ マッチング）
+         ========================================== -->
+    <section id="matchPlayScreen" class="screen">
+      <div class="status-bar">
+        <span>⏱ <span id="matchTimer">0.0</span>秒</span>
+        <span>残り <span id="matchRemaining">0</span>ペア</span>
+        <span class="combo-badge">🔥 <span id="matchCombo">0</span>連続</span>
+      </div>
+      <div class="board">
+        <div class="column"><div class="col-header">骨学用語・骨名</div><div id="matchLeftCol" class="column"></div></div>
+        <div class="column"><div class="col-header">特徴・隣接・役割</div><div id="matchRightCol" class="column"></div></div>
+      </div>
+      <div id="matchHintToast" class="hint-toast"></div>
+      <button id="quitMatchBtn" class="secondary-btn" type="button">タイトルに戻る</button>
+    </section>
+
+    <!-- ==========================================
+         4. プレイ画面（🎯 仕分け）
+         ========================================== -->
+    <section id="sortPlayScreen" class="screen">
+      <div class="status-bar">
+        <span>⏱ <span id="sortTimer">0.0</span>秒</span>
+        <span>問題 <span id="sortProgress">1 / 12</span></span>
+        <span class="miss-badge">ミス <span id="sortMiss">0</span>回</span>
+      </div>
+      <div class="progress-track"><div id="sortProgressBar" class="progress-fill" style="width:0%;"></div></div>
+      <div class="question-stage">
+        <div id="sortPromptCard" class="prompt-card">
+          <span id="sortCatPill" class="category-pill">骨の分類</span>
+          <div id="sortPromptText" class="prompt-text">問題文</div>
+        </div>
+        <div id="sortChoiceWrap" class="choice-row-2"></div>
+        <div id="sortKeyGuide" class="key-guide">PCはキーボードの「←（⭕正しい）」「→（❌誤り）」キーでも操作できます</div>
+      </div>
+      <div id="sortHintToast" class="hint-toast"></div>
+      <button id="quitSortBtn" class="secondary-btn" type="button">タイトルに戻る</button>
+    </section>
+
+    <!-- ==========================================
+         5. 共通リザルト画面
+         ========================================== -->
+    <section id="resultScreen" class="screen">
+      <div class="result-hero">
+        <div id="newRecordBadge" class="new-record-badge" style="display:none;">🎉 ベスト記録更新！</div>
+        <div style="font-size:0.78rem; font-weight:700; color:var(--muted);">クリアランク</div>
+        <div id="rankBadge" class="rank-badge S">S</div>
+        <div id="resultSub" style="font-size:0.83rem; font-weight:800;"></div>
+        <div class="stats-row">
+          <div>クリアタイム<strong id="finalTime">0.0秒</strong></div>
+          <div>ミス回数<strong id="finalMiss">0回</strong></div>
+          <div><span id="finalThirdLabel">正答率</span><strong id="finalThirdValue">100%</strong></div>
+        </div>
+      </div>
+      <div class="section-card">
+        <p id="reviewSectionTitle" class="section-title">今回ミスした項目</p>
+        <div id="reviewList"></div>
+      </div>
+      <button id="retryBtn" class="primary-btn" type="button">もう一度チャレンジ</button>
+      <button id="backHomeBtn" class="secondary-btn" type="button">タイトルに戻る</button>
+    </section>
+
+    <footer>&copy;Created by Shunsuke Usui</footer>
+  </div>
+
+  <!-- ==========================================
+       6. 国家試験 過去問モード（全25問・全画面オーバーレイ）
+       ========================================== -->
+  <div id="kokushiOverlay" class="kokushi-overlay" role="dialog" aria-modal="true" aria-label="国家試験過去問モード">
+    <div class="kokushi-inner">
+      <div id="kokushiStartView" class="kokushi-view active">
+        <button id="kokushiCloseBtn" class="secondary-btn" type="button">← 基礎学習に戻る</button>
+        <div class="kokushi-hero-card">
+          <h2 class="kokushi-hero-title">🎓 国家試験 過去問モード（骨学・全25問）</h2>
+          <div class="kokushi-progress-row">
+            <span id="kokushiStartProgressText">クリア済 0 / 25問</span>
+            <span id="kokushiStartProgressPct">0%</span>
+          </div>
+          <div class="kokushi-progress-track">
+            <div id="kokushiStartProgressBar" class="kokushi-progress-fill" style="width:0%;"></div>
+          </div>
+        </div>
+        <div class="section-card" style="display:flex; flex-direction:column; gap:8px;">
+          <p class="section-title" style="margin-bottom:2px;">コースを選ぶ</p>
+          <button id="kBtnAll" class="kokushi-course-btn primary-course" type="button"><div><span class="kokushi-course-main">🏆 全25問チャレンジ</span><span class="kokushi-course-sub">過去20年の骨学（リアル図問題2問含む）を完全制覇</span></div><span>▶</span></button>
+          <button id="kBtnStruct" class="kokushi-course-btn" type="button"><div><span class="kokushi-course-main">🔬 構造・代謝・種類（12問）</span><span class="kokushi-course-sub">皮質骨・海綿骨・骨髄・骨代謝・膜性骨化・骨の分類</span></div><span>▶</span></button>
+          <button id="kBtnCarpal" class="kokushi-course-btn" type="button"><div><span class="kokushi-course-main">✋ 手根骨・足根骨（10問）</span><span class="kokushi-course-sub">月状骨・有頭骨・三角骨・大菱形骨・立方骨・距骨・図問題</span></div><span>▶</span></button>
+          <button id="kBtnRegion" class="kokushi-course-btn" type="button"><div><span class="kokushi-course-main">🦴 頸椎・上腕・大腿（3問）</span><span class="kokushi-course-sub">環椎/軸椎/C7・上腕骨遠位部図問題・大腿骨（複数正解）</span></div><span>▶</span></button>
+          <button id="kBtnWeak" class="kokushi-course-btn weak-course" type="button" disabled><div><span class="kokushi-course-main">🔥 弱点復習（<span id="kWeakCount">0</span>問）</span><span class="kokushi-course-sub">正解すると自動で弱点から解除</span></div><span>▶</span></button>
+        </div>
+      </div>
+
+      <div id="kokushiPlayView" class="kokushi-view">
+        <div class="kokushi-play-header">
+          <div class="kokushi-meta-group">
+            <span id="kMetaBadge" class="kokushi-meta-badge">第50回 午後 52</span>
+            <span id="kTypeBadge" class="kokushi-type-badge single">1つ選べ</span>
+          </div>
+          <span id="kPlayProgress" style="color:var(--muted);">1 / 25</span>
+        </div>
+        <div class="kokushi-question-card">
+          <p id="kQuestionText" class="kokushi-question-text"></p>
+          <div id="kFigBox" class="kokushi-fig-box" style="display:none;"></div>
+        </div>
+        <div id="kChoicesList" class="kokushi-choices-list"></div>
+        <button id="kSubmitBtn" class="primary-btn" type="button" disabled>解答を決定</button>
+        <div id="kExplainCard" class="kokushi-explain-card">
+          <div id="kJudgeTitle" class="kokushi-judge-title"></div>
+          <div id="kMultiNote" class="kokushi-multi-note" style="display:none;"></div>
+          <div id="kPointBox" class="kokushi-point-box"></div>
+          <button id="kNextBtn" class="kokushi-next-btn" type="button">次の問題へ ▶</button>
+        </div>
+        <button id="kQuitBtn" class="secondary-btn" type="button">過去問トップに戻る</button>
+      </div>
+
+      <div id="kokushiResultView" class="kokushi-view">
+        <div class="result-hero">
+          <div style="font-size:0.8rem; font-weight:700; color:var(--muted);">国試過去問 チャレンジ結果</div>
+          <div id="kRankBadge" class="rank-badge S">S</div>
+          <div id="kResultSub" style="font-size:0.84rem; font-weight:800;"></div>
+          <div class="stats-row">
+            <div>正答数<strong id="kFinalScore">0 / 25問</strong></div>
+            <div>正答率<strong id="kFinalRate">0%</strong></div>
+            <div>累計クリア<strong id="kFinalCleared">0 / 25問</strong></div>
+          </div>
+        </div>
+        <div class="section-card">
+          <p id="kMissTitle" class="section-title">今回間違えた問題</p>
+          <div id="kMissList"></div>
+        </div>
+        <button id="kResultWeakBtn" class="weak-btn" type="button" style="display:none;">🔥 今回の間違いを復習（<span id="kResultWeakCount">0</span>問）</button>
+        <button id="kToTopBtn" class="kokushi-next-btn" type="button">過去問トップへ</button>
+        <button id="kResultBackBtn" class="secondary-btn" type="button">← 基礎学習に戻る</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. 図解データ：長管骨・骨代謝・手根骨/足根骨隣接・部位別解剖
+       ========================================================================= */
+    const LONGBONE_PARTS = {
+      cartilage: { name:"関節軟骨（硝子軟骨）", tag:"無血管・再生低", desc:"骨頭の関節面を覆う青灰色の硝子軟骨。血管・神経・リンパ管がなく再生能力が低い。プロテオグリカンを豊富に含む。", point:"関節面を覆うのは『滑膜』や『骨端軟骨』ではなく『関節軟骨』！" },
+      epiphysis: { name:"成長軟骨板 / 骨端線", tag:"長軸方向の成長", desc:"骨端部と骨幹端部の間にあり、発育期には骨の長軸方向の成長を担う。成人では骨化して細い骨端線となる。", point:"長軸成長＝成長軟骨板、横軸（太さ）成長＝骨膜！" },
+      spongy:    { name:"海綿骨（骨梁）", tag:"多孔質・蜂巣状", desc:"骨端部と骨幹端部の内部にびっしり詰まった多孔質の骨質。多数の『骨梁』が力学的負荷に沿って網目状に配列する。", point:"海綿骨にハバース管はなく、表面を骨膜が覆うこともない！" },
+      vessel:    { name:"栄養血管（栄養動脈）", tag:"栄養孔を貫通", desc:"骨幹の栄養孔から骨膜・皮質骨を斜めに貫通して骨髄腔内に入り、上下に枝分かれして骨髄と骨組織へ血液を送る。", point:"骨は生きた組織であり、栄養動脈と骨膜の血管から豊富な血流を受ける。" },
+      periosteum:{ name:"骨膜（periosteum）", tag:"横成長・感覚神経", desc:"皮質骨の最外層をピタッと覆う結合組織膜（外側：線維層／内側：骨形成層）。感覚神経に富み、骨の横方向成長に関わる。", point:"骨膜は『長軸』ではなく『横方向』の成長に関わる！" },
+      cortical:  { name:"皮質骨（緻密骨）", tag:"ハバース管あり", desc:"長管骨の骨幹壁を構成する厚みのある硬い骨質。長軸方向の『ハバース管』と垂直方向の『フォルクマン管』が走行する。", point:"皮質骨は骨梁ではなく層板構造！コラーゲン（有機成分）も含む。" },
+      marrow:    { name:"骨髄腔（赤色 / 黄色骨髄）", tag:"長骨のみに存在", desc:"長管骨の骨幹中心にある空洞（短骨には髄腔なし）。発育期は造血を行う『赤色骨髄』だが、加齢で脂肪化し『黄色骨髄』になる。", point:"黄色骨髄は脂肪化しているため造血機能を持たない！" }
+    };
+
+    const META_INFO = {
+      blast: "<strong>骨芽細胞（つくる）：</strong>間葉系幹細胞に由来。類骨（コラーゲン等）を分泌して骨形成を行い、自ら骨基質に埋め込まれて<strong>骨細胞</strong>へ分化する。",
+      clast: "<strong>破骨細胞（壊す）：</strong>骨髄の<strong>造血幹細胞（単球/マクロファージ系）</strong>に由来（※間葉系ではない！）。生体内で唯一、骨組織を破壊・吸収する。",
+      load:  "<strong>荷重負荷（ウォルフの法則）：</strong>骨に応力（負荷）が加わると圧電特性や骨膜のオステオクリン発現により<strong>骨形成が促進</strong>される。無負荷（臥床）で骨吸収↑。",
+      horm:  "<strong>ホルモン＆骨化：</strong>副甲状腺ホルモン（PTH）の持続的高値で骨吸収亢進→骨粗鬆症。<strong>膜性骨化</strong>＝頭蓋骨（頭蓋底除く）・鎖骨の一部、<strong>軟骨内骨化</strong>＝四肢長骨・肋骨・手根骨。"
+    };
+
+    // 手根骨（8個・右手掌側面：右＝橈側［親指側］、左＝尺側［小指側］）
+    const HAND_BONES = {
+      scaphoid:  { name:"舟状骨",   row:"近位列（橈側1番目）", adj:["radius","lunate","trapezium","trapezoid","capitate"], nonAdj:"三角骨・豆状骨・有鉤骨", note:"斜めにカーブしたそら豆型。最も骨折しやすい手根骨で、遠位で大/小菱形骨・有頭骨と広く接する。" },
+      lunate:    { name:"月状骨",   row:"近位列（2番目）",     adj:["radius","scaphoid","triquetrum","capitate"], nonAdj:"小菱形骨・大菱形骨・豆状骨", note:"国試超頻出！近位で橈骨、遠位で有頭骨（時に有鉤骨）と接するが、大/小菱形骨とは接しない！" },
+      triquetrum:{ name:"三角骨",   row:"近位列（3番目）",     adj:["lunate","pisiform","hamate"], nonAdj:"舟状骨・有頭骨・大/小菱形骨", note:"尺側の角丸三角形。月状骨・豆状骨・有鉤骨の3つと接する。" },
+      pisiform:  { name:"豆状骨",   row:"近位列（尺側・種子骨）", adj:["triquetrum"], nonAdj:"有頭骨・月状骨・舟状骨", note:"尺側手根屈筋腱内の種子骨。三角骨の掌側面に重なって乗るように接するのみ！" },
+      trapezium: { name:"大菱形骨", row:"遠位列（橈側1番目）", adj:["scaphoid","trapezoid","mc1","mc2"], nonAdj:"月状骨・有頭骨・三角骨", note:"第1中手骨と鞍関節（母指CM関節）を構成。近位で舟状骨と接する。" },
+      trapezoid: { name:"小菱形骨", row:"遠位列（2番目）",     adj:["scaphoid","trapezium","capitate","mc2"], nonAdj:"月状骨・三角骨・有鉤骨", note:"第51回図問題の正解！右隣が大菱形骨、左隣が有頭骨、近位が舟状骨。" },
+      capitate:  { name:"有頭骨",   row:"遠位列（3番目・最大）", adj:["scaphoid","lunate","trapezoid","hamate","mc2","mc3","mc4"], nonAdj:"豆状骨・三角骨", note:"手根骨の中央に位置する最大の縦長骨。豆状骨とは接しない！" },
+      hamate:    { name:"有鉤骨",   row:"遠位列（尺側4番目）", adj:["triquetrum","capitate","mc4","mc5"], nonAdj:"舟状骨・大/小菱形骨", note:"掌側に突出する『有鉤骨鉤』をもちギヨン管を構成。第4・5中手骨と接する。" }
+    };
+
+    // 足根骨（7個・右足背側面：右＝内側［母趾側］、左＝外側［小趾側］）
+    const FOOT_BONES = {
+      talus:     { name:"距骨",       row:"後足部（上方）", adj:["calcaneus","navicular"], nonAdj:"立方骨・楔状骨・中足骨", note:"踵骨の前内上方に重なり、踵骨・舟状骨と距踵舟関節を構成。筋付着がない唯一の足根骨！" },
+      calcaneus: { name:"踵骨",       row:"後足部（下方・最大）", adj:["talus","cuboid"], nonAdj:"舟状骨・楔状骨・中足骨", note:"最大の足根骨（短骨）。後方に踵骨隆起が張り出し、前方で立方骨と接する（ショパール関節）。" },
+      navicular: { name:"舟状骨（足）", row:"中足部（内側）", adj:["talus","cun1","cun2","cun3","cuboid"], nonAdj:"踵骨・中足骨", note:"距骨頭の前方で舟のように湾曲し、内側に舟状骨粗面が張り出す。内側縦アーチの要石。" },
+      cuboid:    { name:"立方骨",     row:"中足部（外側）", adj:["calcaneus","cun3","navicular","mt4","mt5"], nonAdj:"第1（内側）楔状骨・距骨", note:"外側縦アーチを構成。踵骨・外側楔状骨・第4/5中足骨（多くは舟状骨も）と接するが、内側楔状骨とは接しない！" },
+      cun1:      { name:"内側楔状骨（第1）", row:"中足部（最内側）", adj:["navicular","cun2","mt1","mt2"], nonAdj:"立方骨・距骨・踵骨", note:"3つの楔状骨の中で最大。第1中足骨底とリスフラン関節を構成。" },
+      cun2:      { name:"中間楔状骨（第2）", row:"中足部（中央）", adj:["navicular","cun1","cun3","mt2"], nonAdj:"距骨・踵骨・立方骨", note:"最も短く奥に引っ込んでおり、第2中足骨底が深くはまり込むリスフランの鍵穴構造を作る！後面で舟状骨と接する。" },
+      cun3:      { name:"外側楔状骨（第3）", row:"中足部（外側寄り）", adj:["navicular","cun2","cuboid","mt3"], nonAdj:"距骨・踵骨", note:"中間楔状骨と立方骨の間に収まり第3中足骨を支える。" }
+    };
+
+    const REGION_DETAILS = {
+      h_cap:  { name:"上腕骨小頭", tag:"外側1/3・橈骨頭と関節", desc:"上腕骨顆の外側1/3にある半球状の隆起（青緑色の軟骨面）。橈骨頭と『腕橈関節（球関節）』を構成する。", point:"第51回午後52の図問題で出題！橈骨と小頭は外側（親指側）！" },
+      h_troc: { name:"上腕骨滑車", tag:"内側2/3・尺骨と関節", desc:"糸巻き状の関節面（オレンジ色の軟骨面）で、尺骨の滑車切痕と『腕尺関節（蝶番/らせん関節）』を構成する。", point:"小頭が外側（橈側）、滑車が内側（尺側）！" },
+      h_med:  { name:"内側上顆", tag:"屈筋群起始・尺骨神経", desc:"上腕骨遠位端の内側の大きな突出。前腕屈筋群が起始し、後面を尺骨神経（尺骨神経溝）が走行する。", point:"外側上顆より大きく内側に突出している。" },
+      h_lat:  { name:"外側上顆", tag:"伸筋群起始（テニス肘）", desc:"上腕骨遠位端の外側の突出。前腕伸筋群（短橈側手根伸筋など）が起始する。", point:"外側上顆炎＝テニス肘。" },
+      h_fossa:{ name:"橈骨窩・鉤突窩（前面）", tag:"肘屈曲時に収まる凹み", desc:"上腕骨小頭の上にあるのが『橈骨窩』（屈曲時に橈骨頭が収まる）、滑車の上にあるのが『鉤突窩』（屈曲時に尺骨の鉤状突起が収まる）。", point:"前面が橈骨窩・鉤突窩、後面が大きな肘頭窩！" },
+      h_olec: { name:"肘頭窩（後面）", tag:"肘伸展時に肘頭が収まる", desc:"上腕骨滑車の後上方にある深い窪み。肘関節伸展時に尺骨の肘頭が入り込む。", point:"前面にあるのは鉤突窩（尺骨鉤状突起が収まる）。" },
+      c1:     { name:"第1頸椎（環椎・アトラス）", tag:"椎体なし・環状", desc:"椎体と棘突起を欠き、前弓（中央に前結節・内面に歯突起窩）と後弓で大きなリング状をなす。左右の外側塊上面にそら豆型の上関節窩、外側に横突起と横突孔がある。", point:"『環椎に椎体はない』は超頻出！後頭骨と環椎後頭関節を作る。" },
+      c2:     { name:"第2頸椎（軸椎・アクシス）", tag:"歯突起・上関節面", desc:"椎体上面から親指状の『歯突起』（前・後関節面）が突き出る。基部に平坦な上関節面、側面に横突孔・横突起、後方に太い棘突起がある。", point:"下関節突起はあるが上関節突起はなく『上関節面』のみがある！" },
+      c7:     { name:"第7頸椎（隆椎）", tag:"棘突起は二分しない", desc:"横長のそら豆形椎体、三角形の椎孔、横突起（前結節・後結節・横突孔）、そして後方へ長く真っすぐ伸びて先端が丸く太く終わる棘突起をもつ。", point:"第54回午前51で『C7の棘突起先端は二分しない』が正解！椎骨動脈はC6〜C1の横突孔を通る。" },
+      f_head: { name:"大腿骨頭・大腿骨頸", tag:"頸体角125°・前捻10〜30°", desc:"球状の大腿骨頭（内側に大腿骨頭靱帯が付く骨頭窩）が、約125°の頸体角で斜め上方へ伸びる大腿骨頸につながる。頸部は10〜30°前捻している。", point:"後捻ではなく『前捻』！骨頭窩は関節面の内側にある。" },
+      f_troc: { name:"大転子・小転子・転子間線/稜", tag:"大転子がより近位", desc:"外側に高く角張った大転子（内側に転子窩）、下内側に小転子がある。前面は『転子間線』、後面は強い隆起の『転子間稜』で結ばれる。", point:"第49回午後52の正解の1つ：『大転子は小転子より近位にある』！" },
+      f_shaft:{ name:"大腿骨体・粗線・殿筋粗面", tag:"軽度前弯", desc:"人体最長の骨幹部で、前方へゆるやかに弯曲（前弯）している。後面には筋付着部となる縦の稜線『粗線』と上部の『殿筋粗面』が走る。", point:"後弯ではなく『前弯』！" },
+      f_cond: { name:"外側顆・内側顆・顆間窩", tag:"形態：外＞内 ／ 関節面：内＞外", desc:"下端は外側上顆・内側上顆と、後方に大きく張り出す外側顆・内側顆（前面に膝蓋面、後面中央に深い顆間窩）を形成する。", point:"第49回午後52では厚労省が『外側顆は内側顆より大きい』と『大転子は小転子より近位』の両方を正解とした！" }
+    };
+
+    /* =========================================================================
+       2. クイズ・マッチング・仕分け・グループお題データ
+       ========================================================================= */
+    const VQUIZ_A = [
+      { id:"va1", svg:"long", age:"child", target:"epiphysis", prompt:"骨の「長軸方向の成長」を担う部位（成長軟骨板）をタップ！", hint:"骨端部と骨幹端部の間にある成長軟骨板が長軸成長を担う。" },
+      { id:"va2", svg:"long", age:"child", target:"periosteum",prompt:"感覚神経に富み、骨の「横方向（太さ）の成長」に関わる膜をタップ！", hint:"皮質骨の最外層を覆う『骨膜』が横軸成長と感覚を担う。" },
+      { id:"va3", svg:"long", age:"adult", target:"cortical",  prompt:"長軸方向に「ハバース管」が走行する硬い骨質（皮質骨）をタップ！", hint:"骨幹壁を構成する皮質骨（緻密質）にハバース管が存在する。" },
+      { id:"va4", svg:"long", age:"adult", target:"spongy",    prompt:"多数の「骨梁」が蜂巣状に配列する部位（海綿骨）をタップ！", hint:"骨端内部の海綿骨は骨梁から形成される（ハバース管なし）。" },
+      { id:"va5", svg:"long", age:"child", target:"cartilage", prompt:"無血管・無神経でプロテオグリカンが豊富な「関節軟骨」をタップ！", hint:"骨頭表面を覆う硝子軟骨。再生能力が低い。" },
+      { id:"va6", svg:"long", age:"child", target:"marrow",    prompt:"長管骨の骨幹にあり、発育期に造血を行う「骨髄腔」をタップ！", hint:"長骨には髄腔があるが、短骨には髄腔がない！" },
+      { id:"va7", svg:"hum",  target:"h_cap", prompt:"上腕骨遠位部の外側1/3で、橈骨頭と関節する「上腕骨小頭」をタップ！", hint:"上腕骨小頭＝外側1/3（第51回午後52出題）。" },
+      { id:"va8", svg:"hum",  target:"h_olec",prompt:"肘関節伸展時に尺骨の肘頭が収まる後面の窪み「肘頭窩」をタップ！", hint:"上腕骨滑車の後上方にあるのが肘頭窩。" }
+    ];
+
+    const VQUIZ_B = [
+      { id:"vb1", svg:"hand", target:"trapezoid",  prompt:"右手掌側面で遠位列の橈側から2番目、舟状骨の遠位にある「小菱形骨」をタップ！", hint:"第51回午前52の図問題！大菱形骨と有頭骨の間が小菱形骨。" },
+      { id:"vb2", svg:"hand", target:"lunate",     prompt:"橈骨・舟状骨・三角骨・有頭骨と接する「月状骨」をタップ！", hint:"近位列の橈側から2番目が月状骨。" },
+      { id:"vb3", svg:"hand", target:"capitate",   prompt:"手根骨の中央にあり最大の縦長骨「有頭骨」をタップ！", hint:"遠位列の3番目、豆状骨とは接しない。" },
+      { id:"vb4", svg:"hand", target:"pisiform",   prompt:"三角骨の掌側面に重なって乗る種子骨「豆状骨」をタップ！", hint:"近位列の最尺側にある小さな丸い種子骨。" },
+      { id:"vb5", svg:"foot", target:"talus",      prompt:"踵骨の前内上方に乗り、舟状骨と接する「距骨」をタップ！", hint:"足根骨の上方・内側に位置する距骨。" },
+      { id:"vb6", svg:"foot", target:"cuboid",     prompt:"外側縦アーチを作り、第4・5中足骨と接する「立方骨」をタップ！", hint:"踵骨の前方（外側）に位置する。内側楔状骨とは接しない。" },
+      { id:"vb7", svg:"foot", target:"cun2",       prompt:"3つの楔状骨の中で最も短く奥に引っ込んだ「中間楔状骨」をタップ！", hint:"第55回午後53で舟状骨と接することが問われた中間楔状骨。" },
+      { id:"vb8", svg:"foot", target:"calcaneus",  prompt:"後方に大きく伸びる最大の足根骨「踵骨」をタップ！", hint:"後足部の下方を占める踵骨。" }
+    ];
+
+    const MATCH_ITEMS = [
+      { id:"mo01", course:"struct", cat:"構造＆骨代謝", left:"皮質骨（緻密質）", right:"ハバース管・フォルクマン管あり・骨膜が覆う", hint:"骨幹を構成する硬い骨質。骨梁は海綿骨！" },
+      { id:"mo02", course:"struct", cat:"構造＆骨代謝", left:"海綿骨（海綿質）", right:"骨梁（蜂巣状）・ハバース管なし", hint:"骨端内部や短骨内部を占める。" },
+      { id:"mo03", course:"struct", cat:"構造＆骨代謝", left:"骨膜", right:"感覚神経に富む・横方向（太さ）成長", hint:"長軸成長は成長軟骨板！" },
+      { id:"mo04", course:"struct", cat:"構造＆骨代謝", left:"成長軟骨板（骨端線）", right:"骨端と骨幹端の間・長軸方向の成長", hint:"成人では骨化して骨端線となる。" },
+      { id:"mo05", course:"struct", cat:"構造＆骨代謝", left:"赤色骨髄 vs 黄色骨髄", right:"発育期は赤色（造血）→加齢で黄色（脂肪化）", hint:"黄色骨髄は造血機能をもたない。" },
+      { id:"mo06", course:"struct", cat:"構造＆骨代謝", left:"関節軟骨", right:"硝子軟骨・再生能力低・プロテオグリカン豊富", hint:"無血管・無神経で滑液から栄養される。" },
+      { id:"mo07", course:"struct", cat:"構造＆骨代謝", left:"骨芽細胞", right:"間葉系幹細胞由来・骨形成→分化して骨細胞", hint:"骨を作る細胞。破骨細胞と混同注意！" },
+      { id:"mo08", course:"struct", cat:"構造＆骨代謝", left:"破骨細胞", right:"造血幹細胞（単球/マクロファージ系）由来・骨吸収", hint:"骨を壊す唯一の細胞。" },
+      { id:"mo09", course:"struct", cat:"構造＆骨代謝", left:"膜性骨化（膜内骨化）", right:"軟骨を経ず骨化（頭蓋骨・鎖骨の一部）", hint:"四肢長骨や肋骨は軟骨内骨化！" },
+      { id:"mo10", course:"struct", cat:"構造＆骨代謝", left:"荷重負荷＆PTH", right:"負荷で骨形成↑ ／ PTH持続高値で骨吸収↑", hint:"骨吸収優位で骨粗鬆症になる。" },
+
+      { id:"mc01", course:"carpal", cat:"手根骨＆足根骨", left:"月状骨の隣接", right:"橈骨・舟状骨・三角骨・有頭骨（小/大菱形骨×）", hint:"小菱形骨・大菱形骨・豆状骨とは接しない！" },
+      { id:"mc02", course:"carpal", cat:"手根骨＆足根骨", left:"有頭骨の隣接", right:"舟状・月状・小菱形・有鉤骨（豆状骨×）", hint:"豆状骨は三角骨にのみ接する。" },
+      { id:"mc03", course:"carpal", cat:"手根骨＆足根骨", left:"三角骨の隣接", right:"月状骨・豆状骨・有鉤骨", hint:"第61回午前51で出題！" },
+      { id:"mc04", course:"carpal", cat:"手根骨＆足根骨", left:"大菱形骨の隣接", right:"舟状骨・小菱形骨・第1/2中手骨", hint:"母指CM関節（鞍関節）を構成。" },
+      { id:"mc05", course:"carpal", cat:"手根骨＆足根骨", left:"小菱形骨の位置", right:"遠位列2番目（大菱形骨と有頭骨の間・近位は舟状骨）", hint:"第51回午前52の図問題！" },
+      { id:"mc06", course:"carpal", cat:"手根骨＆足根骨", left:"豆状骨", right:"種子骨・三角骨の掌側にのみ接する", hint:"有頭骨や月状骨とは接しない。" },
+      { id:"mc07", course:"carpal", cat:"手根骨＆足根骨", left:"距骨の隣接", right:"踵骨・舟状骨と距踵舟関節を構成", hint:"立方骨・楔状骨とは接しない。" },
+      { id:"mc08", course:"carpal", cat:"手根骨＆足根骨", left:"立方骨の隣接", right:"踵骨・外側楔状骨・第4/5中足骨（第1楔状骨×）", hint:"第1（内側）楔状骨とは接しない！" },
+      { id:"mc09", course:"carpal", cat:"手根骨＆足根骨", left:"中間楔状骨の隣接", right:"後面で舟状骨・前面で第2中足骨と接する", hint:"第55回午後53で出題。" },
+      { id:"mc10", course:"carpal", cat:"手根骨＆足根骨", left:"リスフラン関節", right:"内側/中間/外側楔状骨・立方骨 × 第1〜5中足骨底", hint:"足根中足関節の構成骨！" },
+
+      { id:"mr01", course:"region", cat:"骨の種類＆部位別", left:"長管骨（長骨）", right:"髄腔あり（大腿骨・上腕骨・中足骨・中手骨）", hint:"中足骨も立派な長管骨！" },
+      { id:"mr02", course:"region", cat:"骨の種類＆部位別", left:"扁平骨", right:"腸骨・肩甲骨・頭蓋冠・胸骨・肋骨", hint:"肩甲骨は短骨ではなく扁平骨！" },
+      { id:"mr03", course:"region", cat:"骨の種類＆部位別", left:"短骨", right:"髄腔なし・海綿骨豊富（手根骨・踵骨）", hint:"手根骨は種子骨ではなく短骨！" },
+      { id:"mr04", course:"region", cat:"骨の種類＆部位別", left:"種子骨", right:"腱の中に生じる（膝蓋骨・豆状骨）", hint:"膝蓋骨は短骨ではなく種子骨！" },
+      { id:"mr05", course:"region", cat:"骨の種類＆部位別", left:"第1頸椎（環椎）", right:"椎体と棘突起を欠き環状である", hint:"後頭骨と環椎後頭関節を作る。" },
+      { id:"mr06", course:"region", cat:"骨の種類＆部位別", left:"第2頸椎（軸椎）", right:"歯突起あり・上関節面あり（上関節突起なし）", hint:"環椎と正中環軸関節を作る。" },
+      { id:"mr07", course:"region", cat:"骨の種類＆部位別", left:"第7頸椎（隆椎）", right:"棘突起が長く先端は二分しない", hint:"C2〜C6の棘突起は二分する。" },
+      { id:"mr08", course:"region", cat:"骨の種類＆部位別", left:"頸椎の横突孔", right:"C6〜C1を椎骨動脈が貫通（静脈は全頸椎）", hint:"C7の横突孔は椎骨動脈を通さない。" },
+      { id:"mr09", course:"region", cat:"骨の種類＆部位別", left:"上腕骨小頭", right:"上腕骨顆の外側1/3・橈骨頭と関節", hint:"内側2/3が上腕骨滑車（尺骨と関節）。" },
+      { id:"mr10", course:"region", cat:"骨の種類＆部位別", left:"大腿骨の特徴", right:"頸部前捻・骨幹前弯・大転子は小転子より近位", hint:"形態は外側顆＞内側顆、関節面は内側顆＞外側顆。" }
+    ];
+
+    const SORT_CLASS = [
+      { id:"sc01", cat:"骨の分類", text:"中足骨", answer:"1", hint:"中足骨・中手骨は髄腔をもつ『長管骨』！" },
+      { id:"sc02", cat:"骨の分類", text:"大腿骨", answer:"1", hint:"人体最長の『長管骨』。" },
+      { id:"sc03", cat:"骨の分類", text:"上腕骨", answer:"1", hint:"代表的な『長管骨』。" },
+      { id:"sc04", cat:"骨の分類", text:"腸骨",   answer:"2", hint:"腸骨は代表的な『扁平骨』！" },
+      { id:"sc05", cat:"骨の分類", text:"肩甲骨", answer:"2", hint:"肩甲骨は短骨ではなく『扁平骨』！" },
+      { id:"sc06", cat:"骨の分類", text:"頭蓋骨（頭頂骨等）", answer:"2", hint:"脳を保護する『扁平骨』（膜性骨化）。" },
+      { id:"sc07", cat:"骨の分類", text:"手根骨（舟状骨等）", answer:"3", hint:"手根骨は種子骨ではなく『短骨』！" },
+      { id:"sc08", cat:"骨の分類", text:"踵骨",   answer:"3", hint:"最大の足根骨で『短骨』（海綿骨が豊富）。" },
+      { id:"sc09", cat:"骨の分類", text:"膝蓋骨", answer:"3", hint:"最大の『種子骨』（短骨ではない）！" },
+      { id:"sc10", cat:"骨の分類", text:"豆状骨", answer:"3", hint:"尺側手根屈筋腱内の『種子骨』。" },
+      { id:"sc11", cat:"骨の分類", text:"椎骨",   answer:"3", hint:"複雑な形をもつ『不規則骨』。" },
+      { id:"sc12", cat:"骨の分類", text:"蝶形骨", answer:"3", hint:"副鼻腔をもつ『含気骨（不規則骨）』。" }
+    ];
+
+    const SORT_TRICK = [
+      { id:"st01", cat:"骨構造", text:"皮質骨は骨梁から形成される。", answer:false, hint:"骨梁から形成されるのは『海綿骨』！" },
+      { id:"st02", cat:"骨構造", text:"海綿骨にはハバース管が存在する。", answer:false, hint:"ハバース管が存在するのは『皮質骨（緻密質）』！" },
+      { id:"st03", cat:"骨構造", text:"短骨には髄腔がある。", answer:false, hint:"髄腔があるのは『長骨』の骨幹のみ！短骨に髄腔はない。" },
+      { id:"st04", cat:"骨髄",   text:"幼児期（発育期）の骨髄は黄色骨髄である。", answer:false, hint:"発育期は造血を行う『赤色骨髄』！加齢で黄色骨髄になる。" },
+      { id:"st05", cat:"骨成長", text:"骨膜は骨の長軸方向の成長に関わる。", answer:false, hint:"骨膜は『横方向（太さ）』の成長！長軸は成長軟骨板。" },
+      { id:"st06", cat:"軟骨",   text:"骨は軟骨よりもプロテオグリカンを豊富に含む。", answer:false, hint:"プロテオグリカンを豊富に含むのは『軟骨』！" },
+      { id:"st07", cat:"骨代謝", text:"破骨細胞は間葉系幹細胞に由来する。", answer:false, hint:"破骨細胞は『骨髄造血幹細胞』由来！間葉系由来は骨芽細胞。" },
+      { id:"st08", cat:"骨代謝", text:"骨芽細胞が分化して骨細胞になる。", answer:true,  hint:"骨芽細胞が類骨を分泌し、自ら埋め込まれて骨細胞となる。" },
+      { id:"st09", cat:"骨代謝", text:"骨に荷重負荷がかかると骨形成が促進される。", answer:true,  hint:"圧電特性やオステオクリンにより骨形成が促進される。" },
+      { id:"st10", cat:"骨化",   text:"頭蓋骨（頭蓋底を除く）は膜性骨化で形成される。", answer:true,  hint:"頭蓋冠や鎖骨の一部は膜性骨化、四肢長骨や肋骨は軟骨内骨化。" },
+      { id:"st11", cat:"頸椎",   text:"環椎（第1頸椎）には椎体がない。", answer:true,  hint:"椎体を欠き環状になっている。" },
+      { id:"st12", cat:"頸椎",   text:"第7頸椎の棘突起先端は二分している。", answer:false, hint:"第7頸椎（隆椎）の棘突起先端は『二分しない』！" },
+      { id:"st13", cat:"大腿骨", text:"大腿骨頸部は後捻している。", answer:false, hint:"大腿骨頸部は10〜30°『前捻』、骨幹部は『前弯』している！" },
+      { id:"st14", cat:"手根骨", text:"月状骨は小菱形骨と関節を構成しない。", answer:true,  hint:"月状骨は小菱形骨・大菱形骨・豆状骨とは接しない。" },
+      { id:"st15", cat:"手根骨", text:"有頭骨は豆状骨と接している。", answer:false, hint:"豆状骨は三角骨の掌側にのみ接する！" },
+      { id:"st16", cat:"足根骨", text:"立方骨は第1（内側）楔状骨と接していない。", answer:true,  hint:"立方骨が接するのは第3（外側）楔状骨。" },
+      { id:"st17", cat:"軟骨",   text:"関節面は滑膜で覆われている。", answer:false, hint:"関節面を覆うのは『関節軟骨（硝子軟骨）』！滑膜は関節包内面。" },
+      { id:"st18", cat:"骨構造", text:"骨膜には感覚神経が豊富に存在する。", answer:true,  hint:"骨折時に強い痛みを感じるのは骨膜に感覚神経が豊富なため。" }
+    ];
+
+    const GROUP_TOPICS = [
+      { q: "「皮質骨（緻密質）」と「海綿骨」の違いを、①存在する場所 ②内部構造（ハバース管 vs 骨梁） ③骨膜の有無 の3点で説明しよう！", a: "<strong>皮質骨</strong>は長骨の骨幹や表層を構成し、同心円状の層板と<strong>ハバース管</strong>をもち、表面を<strong>骨膜</strong>が覆います。<strong>海綿骨</strong>は骨端内部や短骨内部にあり、網目状の<strong>骨梁</strong>からなり、ハバース管も骨膜もありません。" },
+      { q: "「月状骨」と「立方骨」について、それぞれ『接している骨』と『国試でひっかけられる接しない骨』を30秒で確認しよう！", a: "<strong>月状骨</strong>は橈骨・舟状骨・三角骨・有頭骨と接し、<strong>小菱形骨・大菱形骨・豆状骨</strong>とは接しません。<strong>立方骨</strong>は踵骨・外側楔状骨・第4/5中足骨（一部舟状骨）と接し、<strong>第1（内側）楔状骨</strong>とは接しません。" },
+      { q: "「骨芽細胞」と「破骨細胞」について、由来する幹細胞の違いと、荷重負荷・PTHによる変化を説明しよう！", a: "<strong>骨芽細胞</strong>は<strong>間葉系幹細胞</strong>由来で骨形成（→骨細胞へ分化）、<strong>破骨細胞</strong>は<strong>造血幹細胞</strong>由来で骨吸収を行います。荷重負荷は骨形成を促進し、PTHの持続的高値は骨吸収を亢進させて骨粗鬆症を引き起こします。" }
+    ];
+
+    /* =========================================================================
+       3. 国家試験 過去問データ（全25問・リアル図問題2問＆複数正解1問対応）
+       ========================================================================= */
+    const KOKUSHI_DATA = [
+      { id:"Q01", cat:"carpal", meta:"第50回 午後 52", question:"月状骨と関節を構成しないのはどれか。", choices:["橈骨","三角骨","有鉤骨","有頭骨","小菱形骨"], answers:[5], point:"月状骨は橈骨・舟状骨・三角骨・有頭骨（時に有鉤骨）と接する。小菱形骨は舟状骨・大菱形骨・有頭骨・第2中手骨と接する。" },
+      { id:"Q02", cat:"carpal", meta:"第48回 午前 52", question:"有頭骨と接していないのはどれか。", choices:["舟状骨","月状骨","有鉤骨","豆状骨","小菱形骨"], answers:[4], point:"豆状骨は三角骨の掌側にのみ接する種子骨であり、有頭骨とは接しない。" },
+      { id:"Q03", cat:"region", meta:"第54回 午前 51", question:"頸椎で正しいのはどれか。2つ選べ。", choices:["環椎に椎体はない。","軸椎に上関節面はない。","第4頸椎に鈎状突起はない。","第5頸椎の横突孔は椎骨動脈が貫通しない。","第7頸椎の棘突起先端は二分しない。"], answers:[1,5], point:"環椎は椎体を欠き環状。C7（隆椎）の棘突起は二分しない。軸椎には上関節面はある（上関節突起がない）。C6〜C1の横突孔を椎骨動脈が通る。" },
+      { id:"Q04", cat:"struct", meta:"第60回 午後 51", question:"骨代謝で正しいのはどれか。", choices:["骨芽細胞が分化して骨細胞になる。","破骨細胞は間葉系幹細胞に由来する。","骨形成が優位になると骨粗鬆症になる。","副甲状腺ホルモンは骨形成を促進する。","骨に負荷がかかると骨吸収が促進される。"], answers:[1], point:"骨芽細胞が分化して骨細胞になる。破骨細胞は造血幹細胞由来。骨吸収優位で骨粗鬆症。PTH持続高値で骨吸収亢進。荷重負荷で骨形成促進。" },
+      { id:"Q05", cat:"carpal", meta:"第54回 午後 51", question:"Lisfranc関節を構成するのはどれか。2つ選べ。", choices:["距骨","舟状骨","踵骨","内側楔状骨","立方骨"], answers:[4,5], point:"リスフラン関節（足根中足関節）は内側・中間・外側楔状骨および立方骨と第1〜5中足骨底の関節である。" },
+      { id:"Q06", cat:"struct", meta:"第50回 午後 51", question:"骨について正しいのはどれか。", choices:["皮質骨は骨梁から形成される","皮質骨はコラーゲンを含まない","海綿骨にはハバース管が存在する","海綿骨の表面は骨膜で覆われている","骨端と骨幹端の間に成長軟骨板がある"], answers:[5], point:"骨端と骨幹端の間に成長軟骨板があり長軸成長を担う。骨梁は海綿骨、ハバース管と骨膜は皮質骨にある。" },
+      { id:"Q07", cat:"carpal", meta:"第61回 午前 51", question:"三角骨に接するのはどれか。", choices:["月状骨","舟状骨","小菱形骨","大菱形骨","有頭骨"], answers:[1], point:"三角骨に接するのは月状骨・豆状骨・有鉤骨である。" },
+      { id:"Q08", cat:"carpal", meta:"第55回 午後 53", question:"中間楔状骨に接するのはどれか。", choices:["距骨","脛骨","舟状骨","踵骨","腓骨"], answers:[3], point:"中間楔状骨の後面は舟状骨と接する。" },
+      { id:"Q09", cat:"struct", meta:"第58回 午後 51", question:"骨で正しいのはどれか。", choices:["短骨には髄腔がある。","黄色骨髄は造血機能を持つ。","海綿骨にはHavers管がある。","骨芽細胞は骨吸収に関与する。","皮質骨表面は骨膜で覆われている。"], answers:[5], point:"皮質骨表面は骨膜で覆われている。短骨に髄腔なし、黄色骨髄は脂肪化で造血なし、Havers管は緻密質、骨芽細胞は骨形成。" },
+      { id:"Q10", cat:"struct", meta:"第53回 午前 51", question:"骨について正しいのはどれか。2つ選べ。", choices:["長骨の骨幹には髄腔がある。","骨には緻密骨と海綿骨がある。","骨芽細胞は骨吸収に関与している。","骨の関節面は滑膜で覆われている。","骨膜は骨の長軸方向の成長に関わる。"], answers:[1,2], point:"長骨の骨幹には髄腔があり、骨は緻密骨と海綿骨に分けられる。関節面は関節軟骨、長軸成長は成長軟骨板。" },
+      { id:"Q11", cat:"region", meta:"第49回 午後 52", question:"大腿骨について正しいのはどれか。", choices:["頸部は後捻している","骨幹部は後弯している","外側顆は内側顆より大きい","骨頭窩は骨頭の外側にある","大転子は小転子より近位にある"], answers:[5], anyCorrect:[3,5], multiNote:"※厚労省発表の複数正解問題（3または5のどちらを選んでも正解！）", point:"頸部は10〜30°前捻、骨幹は前弯。形態的には外側顆が大きく関節面は内側顆が広い。大転子は小転子より近位にある。" },
+      { id:"Q12", cat:"carpal", meta:"第49回 午前 52", question:"立方骨に接していないのはどれか。", choices:["踵骨","舟状骨","第1楔状骨","第4中足骨","第5中足骨"], answers:[3], point:"立方骨は踵骨・外側楔状骨・第4/5中足骨（多くは舟状骨とも小面で接する）と接するが、第1（内側）楔状骨とは接しない。" },
+      { id:"Q13", cat:"region", meta:"第51回 午後 52", fig:"humerus", question:"上腕骨遠位部の図を示す。矢印の部位はどれか。", choices:["肘頭窩","外側上顆","鈎状突起","内側上顆","上腕骨小頭"], answers:[5], point:"矢印は上腕骨顆の外側1/3にある『上腕骨小頭』を指している（橈骨頭と関節する）。" },
+      { id:"Q14", cat:"struct", meta:"第56回 午後 53", question:"骨について正しいのはどれか。", choices:["皮質骨は骨梁から形成される。","幼児期の脊髄は黄色骨髄である。","海綿骨の表面は骨膜で覆われている。","皮質骨にはHavers<ハバース>管が存在する。","骨は軟骨よりもプロテオグリカンを豊富に含む。"], answers:[4], point:"皮質骨には長軸に平行なHavers管と垂直なVolkmann管がある。プロテオグリカンは軟骨に豊富。" },
+      { id:"Q15", cat:"struct", meta:"第49回 午前 51", question:"骨について正しいのはどれか。", choices:["骨芽細胞は骨吸収に関与している","緻密骨と海綿骨とに分けられる","幼児期の骨髄は黄色骨髄である","関節面は滑膜で覆われている","短骨には髄腔がある"], answers:[2], point:"骨は表層の緻密骨と内部の海綿骨とに分けられる。" },
+      { id:"Q16", cat:"struct", meta:"第44回 午後 2", question:"長管骨で正しいのはどれか。2つ選べ。", choices:["骨端成長板で長軸よりも短軸方向に成長する","骨端の関節面は線維軟骨で覆われている","骨幹では海綿骨の占める割合が大きい","骨髄は造血作用のある細網組織である","骨膜には神経が存在する"], answers:[4,5], point:"骨髄は造血作用のある細網組織であり、骨膜には感覚神経が存在する。成長板は長軸方向、関節面は硝子軟骨、骨幹は緻密質が多い。" },
+      { id:"Q17", cat:"struct", meta:"第48回 午前 51", question:"骨の構造で正しいのはどれか。", choices:["皮質骨には骨梁がある","踵骨は海綿骨の部分が少ない","発育時の骨髄は赤色骨髄である","関節面は骨端軟骨で覆われている","骨は軟骨よりもプロテオグリカンを豊富に含む"], answers:[3], point:"発育時の骨髄は造血を行う赤色骨髄である。踵骨は短骨で内部は海綿骨が豊富、関節面は関節軟骨。" },
+      { id:"Q18", cat:"carpal", meta:"第58回 午後 60", question:"距骨と関節を構成するのはどれか。2つ選べ。", choices:["踵骨","舟状骨","立方骨","第1中足骨","内側楔状骨"], answers:[1,2], point:"距骨は踵骨・舟状骨とともに距踵舟関節を構成する。" },
+      { id:"Q19", cat:"struct", meta:"第43回 午後 2", question:"正しいのはどれか。2つ選べ。", choices:["骨膜は感覚神経に富む","骨膜は骨の長軸方向の成長に関わる","関節面は骨端軟骨で覆われている","長骨の骨幹は海綿質で形成される","発育期の骨髄は造血機能を営んでいる"], answers:[1,5], point:"骨膜は感覚神経に富み横軸成長に関与。発育期の赤色骨髄は造血機能を営む。" },
+      { id:"Q20", cat:"struct", meta:"第51回 午後 51", question:"膜性骨化で形成されるのはどれか。", choices:["肋骨","頭蓋骨","上腕骨","手根骨","大腿骨"], answers:[2], point:"頭蓋底を除く頭蓋骨の大部分と鎖骨の一部が膜内（膜性）骨化で形成される。" },
+      { id:"Q21", cat:"carpal", meta:"第51回 午前 52", fig:"carpal", question:"手根骨（右手掌側面）を図に示す。矢印の部位はどれか。", choices:["有鈎骨","有頭骨","舟状骨","小菱形骨","大菱形骨"], answers:[4], point:"右手掌側面で遠位列の橈側から2番目にある『小菱形骨』を指している（右隣が大菱形骨、左隣が有頭骨、近位が舟状骨）。" },
+      { id:"Q22", cat:"carpal", meta:"第56回 午前 51", question:"大菱形骨に接するのはどれか。", choices:["月状骨","三角骨","舟状骨","有鈎骨","有頭骨"], answers:[3], point:"大菱形骨は近位で舟状骨、内側で小菱形骨、遠位で第1・2中手骨と接する。" },
+      { id:"Q23", cat:"struct", meta:"第45回 午前 51", question:"骨の種類で正しいのはどれか。2つ選べ。", choices:["腸骨は扁平骨である","肩甲骨は短骨である","膝蓋骨は短骨である","手根骨は種子骨である","中足骨は長管骨である"], answers:[1,5], point:"腸骨は扁平骨、中足骨は長管骨である。肩甲骨は扁平骨、膝蓋骨は種子骨、手根骨は短骨。" },
+      { id:"Q24", cat:"struct", meta:"第45回 午後 51", question:"関節軟骨で正しいのはどれか。", choices:["弾性軟骨である","再生能力が低い","滑膜で覆われている","表面には神経終末が分布する","豊富な血管によって栄養される"], answers:[2], point:"関節軟骨は硝子軟骨で無血管・無神経・無リンパ管のため再生能力が低い。" },
+      { id:"Q25", cat:"carpal", meta:"第47回 午後 51", question:"月状骨と接していないのはどれか。", choices:["橈骨","舟状骨","有頭骨","三角骨","大菱形骨"], answers:[5], point:"月状骨は橈骨・舟状骨・有頭骨・三角骨と接するが、豆状骨・大菱形骨・小菱形骨とは接しない。" }
+    ];
+
+    /* =========================================================================
+       4. ストレージ・効果音・ユーティリティ
+       ========================================================================= */
+    const STORAGE_KEY = "ot_osteology_v1";
+    const KOKUSHI_KEY = "ot_kokushi_osteology";
+    const RANK_WEIGHT = { S: 3, A: 2, B: 1 };
+
+    let soundOn = true;
+    let audioCtx = null;
+
+    function playSound(type) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const tone = (freq, dur, wave, vol, delay = 0) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = wave;
+          osc.frequency.setValueAtTime(freq, now + delay);
+          gain.gain.setValueAtTime(vol, now + delay);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + delay + dur);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(now + delay); osc.stop(now + delay + dur);
+        };
+        if (type === "tap") tone(540, 0.05, "sine", 0.06);
+        else if (type === "ok") { tone(660, 0.09, "sine", 0.12, 0); tone(990, 0.14, "sine", 0.12, 0.06); }
+        else if (type === "ng") { tone(210, 0.15, "sawtooth", 0.1, 0); tone(160, 0.2, "sawtooth", 0.1, 0.09); }
+        else if (type === "clear") { tone(523, 0.11, "sine", 0.12, 0); tone(659, 0.11, "sine", 0.12, 0.09); tone(784, 0.11, "sine", 0.12, 0.18); tone(1046, 0.34, "sine", 0.14, 0.27); }
+      } catch (e) {}
+    }
+
+    function loadStorage() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        return {
+          records: (raw.records && typeof raw.records === "object") ? raw.records : {},
+          weakMatchIds: Array.isArray(raw.weakMatchIds) ? raw.weakMatchIds : [],
+          weakSortClassIds: Array.isArray(raw.weakSortClassIds) ? raw.weakSortClassIds : [],
+          weakSortTrickIds: Array.isArray(raw.weakSortTrickIds) ? raw.weakSortTrickIds : [],
+          studyCount: Number(raw.studyCount) || 0
+        };
+      } catch (e) { return { records:{}, weakMatchIds:[], weakSortClassIds:[], weakSortTrickIds:[], studyCount:0 }; }
+    }
+
+    function saveStorage(d) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          records: d.records,
+          weakMatchIds: [...new Set(d.weakMatchIds)],
+          weakSortClassIds: [...new Set(d.weakSortClassIds)],
+          weakSortTrickIds: [...new Set(d.weakSortTrickIds)],
+          studyCount: d.studyCount || 0
+        }));
+      } catch (e) {}
+    }
+
+    function saveRecord(key, sec, rank) {
+      const st = loadStorage();
+      st.studyCount = (st.studyCount || 0) + 1;
+      const prev = st.records[key];
+      let isNew = false;
+      if (!prev) { st.records[key] = { bestTime: sec, bestRank: rank }; isNew = true; }
+      else {
+        if (sec < prev.bestTime) { prev.bestTime = sec; isNew = true; }
+        if ((RANK_WEIGHT[rank] || 0) > (RANK_WEIGHT[prev.bestRank] || 0)) prev.bestRank = rank;
+      }
+      saveStorage(st);
+      return isNew;
+    }
+
+    function addWeak(field, id) { const st = loadStorage(); if (!st[field].includes(id)) { st[field].push(id); saveStorage(st); } }
+    function removeWeak(field, id) { const st = loadStorage(); st[field] = st[field].filter(x => x !== id); saveStorage(st); }
+    function shuffle(arr) { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+    function calcRank(m) { return m === 0 ? "S" : (m <= 2 ? "A" : "B"); }
+    function escapeHtml(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
+
+    /* =========================================================================
+       5. 状態管理
+       ========================================================================= */
+    const VQUIZ_COURSES = [
+      { id:"A", label:"🔬 コースA：長管骨＆上腕骨遠位部（8問）", sub:"成長軟骨板・骨膜・皮質骨・海綿骨・上腕骨小頭・肘頭窩" },
+      { id:"B", label:"✋ コースB：手根骨＆足根骨パズル（8問）", sub:"小菱形骨・月状骨・有頭骨・豆状骨・距骨・立方骨・中間楔状骨" }
+    ];
+
+    const MATCH_COURSES = [
+      { id:"struct", label:"🔬 構造＆骨代謝（10ペア）", sub:"皮質骨・海綿骨・骨膜・赤/黄色骨髄・骨芽/破骨・膜性骨化" },
+      { id:"carpal", label:"✋ 手根骨＆足根骨（10ペア）", sub:"月状骨・有頭骨・三角骨・大/小菱形骨・距骨・立方骨・リスフラン" },
+      { id:"region", label:"🦴 骨の種類＆部位別（10ペア）", sub:"長骨/扁平/短/種子骨・環椎/軸椎/C7・上腕骨小頭・大腿骨" },
+      { id:"mix",    label:"🔀 ミックス10問", sub:"全30ペアから毎回ランダムに出題" }
+    ];
+
+    const SORT_COURSES = [
+      { id:"class", label:"📦 骨の分類3択仕分け（12問）", sub:"長管骨 / 扁平骨 / 短骨・種子骨・不規則骨をスピード仕分け" },
+      { id:"trick", label:"🎯 国試ひっかけ 〇✕仕分け（18問）", sub:"過去20年の頻出ひっかけを⭕／❌で完全攻略" }
+    ];
+
+    let activeTab = "visual";
+    let visualSub = "long";
+    let boneAge = "child";
+    let selectedLongPart = "epiphysis";
+    let selectedMeta = "blast";
+
+    let adjMode = "hand";
+    let selectedHandBone = "lunate";
+    let selectedFootBone = "cuboid";
+    let showFootLines = true;
+
+    let regMode = "hum";
+    let cervSub = "c1";
+    let selectedRegPart = "h_cap";
+
+    let selectedVQuizCourse = "A";
+    let selectedMatchCourse = "struct";
+    let selectedSortCourse = "class";
+    let summaryFilter = "すべて";
+    let lastSession = null;
+
+    let timerInterval = null, startTime = 0, elapsedSec = 0;
+    let vqState = { courseId:"A", questions:[], index:0, missCount:0, missedList:[], isLocked:false, hintTimer:null };
+    let matchState = { courseId:"struct", isWeakMode:false, playedList:[], batches:[], batchIndex:0, currentBatch:[], selectedLeft:null, selectedRight:null, matchedInBatch:0, clearedTotal:0, missCount:0, combo:0, maxCombo:0, missedSet:new Set(), hintTimer:null };
+    let sortState = { courseId:"class", isWeakMode:false, weakField:"weakSortClassIds", questions:[], index:0, missCount:0, missedList:[], isLocked:false, hintTimer:null };
+
+    function showScreen(id) { document.querySelectorAll(".screen").forEach(s => s.classList.remove("active")); document.getElementById(id).classList.add("active"); window.scrollTo({ top:0, behavior:"instant" }); }
+    function stopTimer() { if (timerInterval) { clearInterval(timerInterval); timerInterval = null; } }
+    function startTimer(elId) {
+      stopTimer(); startTime = performance.now(); elapsedSec = 0;
+      document.getElementById(elId).textContent = "0.0";
+      timerInterval = setInterval(() => { elapsedSec = (performance.now() - startTime) / 1000; document.getElementById(elId).textContent = elapsedSec.toFixed(1); }, 100);
+    }
+
+    /* =========================================================================
+       6. リアルSVG①：🔬 長管骨の縦断面（上腕骨近位端フォルム・viewBox 0 0 380 420）
+       ========================================================================= */
+    function buildLongBoneSvg(age, selId, isQuiz = false, fb = null) {
+      const isChild = age === "child";
+      const hi = (id, def) => (fb && fb.target === id) ? "#16a34a" : ((fb && fb.wrong === id) ? "#dc2626" : (selId === id ? "#0f172a" : def));
+      const sw = (id, def = 1.6) => (fb && (fb.target === id || fb.wrong === id)) ? 3.2 : (selId === id ? 2.8 : def);
+      const lbl = (t) => isQuiz ? "？" : t;
+
+      return `
+        <defs>
+          <!-- アイボリー皮質骨グラデーション -->
+          <linearGradient id="lbCortical" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#f3ead8" />
+            <stop offset="45%" stop-color="#fffdf7" />
+            <stop offset="100%" stop-color="#dfd0b2" />
+          </linearGradient>
+          <!-- 骨髄腔の円筒グラデーション（赤色骨髄 / 黄色骨髄） -->
+          <linearGradient id="lbMarrowRed" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#7f1d1d" />
+            <stop offset="35%" stop-color="#b91c1c" />
+            <stop offset="65%" stop-color="#dc2626" />
+            <stop offset="100%" stop-color="#7f1d1d" />
+          </linearGradient>
+          <linearGradient id="lbMarrowYel" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#92400e" />
+            <stop offset="35%" stop-color="#d97706" />
+            <stop offset="65%" stop-color="#f59e0b" />
+            <stop offset="100%" stop-color="#78350f" />
+          </linearGradient>
+          <!-- 細かい海綿骨（骨梁）の多孔質パターン -->
+          <pattern id="lbSpongy" width="12" height="12" patternUnits="userSpaceOnUse">
+            <rect width="12" height="12" fill="#f5ebd6" />
+            <path d="M 1 3 Q 4 1, 6 4 T 11 3" fill="none" stroke="#6b4423" stroke-width="1.3" stroke-linecap="round" />
+            <path d="M 2 9 Q 5 6, 8 9 T 11 10" fill="none" stroke="#7c4a21" stroke-width="1.2" stroke-linecap="round" />
+            <circle cx="3" cy="6" r="1.4" fill="#5c3a1e" opacity="0.72" />
+            <circle cx="9" cy="6" r="1.6" fill="#4a2e16" opacity="0.65" />
+            <circle cx="6" cy="11" r="1.2" fill="#6b4423" opacity="0.7" />
+          </pattern>
+        </defs>
+
+        <!-- 左側：青いブラケット線と3区分ラベル（骨端部・骨幹端部・骨幹部） -->
+        <g stroke="#1d4ed8" stroke-width="1.4" fill="none">
+          <path d="M 118 28 L 96 28 L 96 130 L 118 130" />
+          <path d="M 118 134 L 96 134 L 96 206 L 118 206" />
+          <path d="M 118 210 L 96 210 L 96 398 L 118 398" />
+        </g>
+        <rect x="14" y="67"  width="74" height="24" rx="5" fill="#1d4ed8" />
+        <text x="51" y="83"  text-anchor="middle" font-size="9.2" font-weight="900" fill="#ffffff">骨端部</text>
+        <rect x="14" y="158" width="74" height="24" rx="5" fill="#1d4ed8" />
+        <text x="51" y="174" text-anchor="middle" font-size="9.2" font-weight="900" fill="#ffffff">骨幹端部</text>
+        <rect x="14" y="292" width="74" height="24" rx="5" fill="#1d4ed8" />
+        <text x="51" y="308" text-anchor="middle" font-size="9.2" font-weight="900" fill="#ffffff">骨幹部</text>
+
+        <!-- 1. 骨膜（最外層の薄いクリーム〜ベージュ膜） -->
+        <g class="tap-part" data-part="periosteum">
+          <path d="M 134 148 C 146 170, 152 198, 152 224 L 152 398 L 158 398 L 158 224 C 158 198, 152 170, 140 148 Z"
+                fill="#efe4ce" stroke="${hi("periosteum", "#786246")}" stroke-width="${sw("periosteum", 1.4)}" />
+          <path d="M 244 134 C 234 164, 224 196, 224 224 L 224 398 L 218 398 L 218 224 C 218 196, 228 164, 238 134 Z"
+                fill="#efe4ce" stroke="${hi("periosteum", "#786246")}" stroke-width="${sw("periosteum", 1.4)}" />
+        </g>
+
+        <!-- 2. 皮質骨（緻密骨）：上腕骨近位端〜骨幹のリアル輪郭 -->
+        <g class="tap-part" data-part="cortical">
+          <path d="M 122 108 C 110 74, 134 32, 174 30 C 198 28, 214 40, 222 52 C 236 48, 250 64, 248 92 C 246 124, 226 168, 220 218 L 220 398 L 156 398 L 156 218 C 152 174, 134 146, 122 108 Z"
+                fill="url(#lbCortical)" stroke="${hi("cortical", "#5c4b37")}" stroke-width="${sw("cortical", 1.8)}" />
+          <!-- 微細なハバース管（縦）＆フォルクマン管（横） -->
+          <line x1="162" y1="226" x2="162" y2="390" stroke="#9a8265" stroke-width="0.9" stroke-dasharray="6,3" />
+          <line x1="214" y1="226" x2="214" y2="390" stroke="#9a8265" stroke-width="0.9" stroke-dasharray="6,3" />
+          <line x1="156" y1="286" x2="168" y2="286" stroke="#9a8265" stroke-width="0.9" />
+          <line x1="208" y1="340" x2="220" y2="340" stroke="#9a8265" stroke-width="0.9" />
+        </g>
+
+        <!-- 3. 海綿骨（骨端部＆骨幹端部にびっしり詰まった多孔質骨梁） -->
+        <g class="tap-part" data-part="spongy">
+          <path d="M 130 106 C 120 78, 140 42, 174 39 C 196 37, 210 48, 218 59 C 230 56, 240 68, 239 92 C 238 122, 218 164, 212 204 L 164 204 C 158 166, 142 140, 130 106 Z"
+                fill="url(#lbSpongy)" stroke="${hi("spongy", "#8c6239")}" stroke-width="${sw("spongy", 1.3)}" />
+        </g>
+
+        <!-- 4. 関節軟骨（骨頭を覆う青灰色の三日月状キャップ） -->
+        <g class="tap-part" data-part="cartilage">
+          <path d="M 122 114 C 102 74, 128 24, 176 22 C 202 21, 218 35, 224 48 C 214 42, 198 31, 176 32 C 136 34, 113 76, 127 110 Z"
+                fill="#cbd5e1" stroke="${hi("cartilage", "#475569")}" stroke-width="${sw("cartilage", 1.6)}" />
+        </g>
+
+        <!-- 5. 成長軟骨板 / 骨端線（アーチ状に横切る） -->
+        <g class="tap-part" data-part="epiphysis">
+          <path d="M 138 118 Q 186 92, 234 110" fill="none"
+                stroke="${hi("epiphysis", isChild ? "#7dd3fc" : "#78350f")}"
+                stroke-width="${isChild ? 8.5 : 3}" stroke-linecap="round" opacity="${isChild ? 0.9 : 0.85}" />
+          ${isChild ? `<path d="M 138 118 Q 186 92, 234 110" fill="none" stroke="#0284c7" stroke-width="1.2" stroke-dasharray="3,2" />` : ""}
+        </g>
+
+        <!-- 6. 骨髄腔（立体円筒グラデーション＋内壁のギザギザ海綿骨縁） -->
+        <g class="tap-part" data-part="marrow">
+          <path d="M 168 202 Q 188 184, 208 202 L 210 398 L 166 398 Z"
+                fill="url(#${isChild ? "lbMarrowRed" : "lbMarrowYel"})"
+                stroke="${hi("marrow", "#5c3a1e")}" stroke-width="${sw("marrow", 1.5)}" />
+          <!-- 内壁のギザギザ海綿骨縁 -->
+          <path d="M 168 206 L 173 214 L 167 224 L 172 234 L 167 244 L 172 254 L 167 266 L 171 278 L 167 290 L 171 304 L 167 318 L 171 334 L 167 350 L 171 368 L 167 386"
+                fill="none" stroke="#e5d6b7" stroke-width="1.8" opacity="0.7" />
+          <path d="M 208 206 L 203 214 L 209 224 L 204 234 L 209 244 L 204 254 L 209 266 L 205 278 L 209 290 L 205 304 L 209 318 L 205 334 L 209 350 L 205 368 L 209 386"
+                fill="none" stroke="#e5d6b7" stroke-width="1.8" opacity="0.7" />
+        </g>
+
+        <!-- 7. 栄養血管（右側面から骨膜・皮質骨を斜めに貫通し骨髄腔内で上下分岐） -->
+        <g class="tap-part" data-part="vessel">
+          <path d="M 248 258 L 230 278 L 194 304 L 188 264 M 194 304 L 188 358 M 208 294 L 206 322"
+                fill="none" stroke="${hi("vessel", "#b91c1c")}" stroke-width="${sw("vessel", 3)}" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+
+        <!-- 右側：引き出し線＆タップ可能ラベル群 -->
+        ${!isQuiz ? `
+          <g class="tap-part" data-part="cartilage">
+            <line x1="204" y1="34" x2="274" y2="34" stroke="#1e3a8a" stroke-width="1.1" />
+            <text x="278" y="38" font-size="9.5" font-weight="900" fill="#1e3a8a">関節軟骨</text>
+          </g>
+          <g class="tap-part" data-part="epiphysis">
+            <line x1="226" y1="106" x2="274" y2="90" stroke="#1e3a8a" stroke-width="1.1" />
+            <text x="278" y="94" font-size="9.5" font-weight="900" fill="#1e3a8a">${isChild ? "成長軟骨板" : "骨端線"}</text>
+          </g>
+          <g class="tap-part" data-part="spongy">
+            <line x1="220" y1="158" x2="274" y2="158" stroke="#1e3a8a" stroke-width="1.1" />
+            <text x="278" y="162" font-size="9.5" font-weight="900" fill="#1e3a8a">海綿骨(骨梁)</text>
+          </g>
+          <g class="tap-part" data-part="vessel">
+            <line x1="242" y1="264" x2="274" y2="254" stroke="#b91c1c" stroke-width="1.1" />
+            <text x="278" y="258" font-size="9.5" font-weight="900" fill="#b91c1c">栄養血管</text>
+          </g>
+          <g class="tap-part" data-part="periosteum">
+            <line x1="224" y1="306" x2="274" y2="306" stroke="#1e3a8a" stroke-width="1.1" />
+            <text x="278" y="310" font-size="9.5" font-weight="900" fill="#1e3a8a">骨膜</text>
+          </g>
+          <g class="tap-part" data-part="cortical">
+            <line x1="215" y1="344" x2="274" y2="344" stroke="#1e3a8a" stroke-width="1.1" />
+            <text x="278" y="348" font-size="9.5" font-weight="900" fill="#1e3a8a">皮質骨(緻密骨)</text>
+          </g>
+          <g class="tap-part" data-part="marrow">
+            <line x1="194" y1="382" x2="274" y2="382" stroke="#1e3a8a" stroke-width="1.1" />
+            <text x="278" y="386" font-size="9.5" font-weight="900" fill="#1e3a8a">${isChild ? "赤色骨髄腔" : "黄色骨髄腔"}</text>
+          </g>
+        ` : ""}
+      `;
+    }
+
+    function renderLongBoneView() {
+      document.getElementById("ageChildBtn").classList.toggle("active", boneAge === "child");
+      document.getElementById("ageAdultBtn").classList.toggle("active", boneAge === "adult");
+
+      const svg = document.getElementById("longBoneSvg");
+      svg.innerHTML = buildLongBoneSvg(boneAge, selectedLongPart, false, null);
+      svg.querySelectorAll(".tap-part").forEach(el => {
+        el.onclick = () => { playSound("tap"); selectedLongPart = el.dataset.part; renderLongBoneView(); };
+      });
+
+      const d = LONGBONE_PARTS[selectedLongPart] || LONGBONE_PARTS.epiphysis;
+      document.getElementById("longBoneDetail").innerHTML = `
+        <div class="detail-head"><span class="detail-title">${escapeHtml(d.name)}</span><span class="pill-tag">${escapeHtml(d.tag)}</span></div>
+        <div>${escapeHtml(d.desc)}</div>
+        <div style="color:var(--primary-dark); font-weight:800;">💡 ${escapeHtml(d.point)}</div>
+      `;
+
+      document.querySelectorAll(".meta-btn").forEach(b => b.classList.toggle("active", b.dataset.meta === selectedMeta));
+      document.getElementById("metaDescBox").innerHTML = META_INFO[selectedMeta];
+    }
+
+    /* =========================================================================
+       7. リアルSVG②：✋ 手根骨（8個・右手掌側面：右＝橈側/親指、左＝尺側/小指）
+          viewBox="0 0 380 400"
+       ========================================================================= */
+    function buildHandSvg(selId, isQuiz = false, fb = null, arrowTarget = null) {
+      const selObj = (!isQuiz && !arrowTarget && selId) ? HAND_BONES[selId] : null;
+      const boneFill = (id) => {
+        if (arrowTarget) return id === arrowTarget ? "#fde68a" : "url(#hIvory)";
+        if (fb && fb.target === id) return "#bbf7d0";
+        if (fb && fb.wrong === id)  return "#fecaca";
+        if (isQuiz) return "url(#hIvory)";
+        if (id === selId) return "#fdba74";
+        if (selObj && selObj.adj.includes(id)) return "#86efac";
+        return "url(#hIvoryDim)";
+      };
+      const boneStroke = (id) => {
+        if (arrowTarget) return id === arrowTarget ? "#d97706" : "#5c4b37";
+        if (fb && fb.target === id) return "#15803d";
+        if (fb && fb.wrong === id)  return "#b91c1c";
+        if (isQuiz) return "#5c4b37";
+        if (id === selId) return "#c2410c";
+        if (selObj && selObj.adj.includes(id)) return "#15803d";
+        return "#948470";
+      };
+      const boneSw = (id) => (id === selId || (fb && (fb.target === id || fb.wrong === id)) || arrowTarget === id) ? 2.6 : 1.7;
+      const bgFill = (id) => (!isQuiz && !arrowTarget && selObj && selObj.adj.includes(id)) ? "#bbf7d0" : "url(#hIvory)";
+      const bgStroke = (id) => (!isQuiz && !arrowTarget && selObj && selObj.adj.includes(id)) ? "#15803d" : "#786652";
+      const lbl = (t) => (isQuiz || arrowTarget) ? "" : t;
+
+      return `
+        <defs>
+          <linearGradient id="hIvory" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fffef9" />
+            <stop offset="55%" stop-color="#f4ebd9" />
+            <stop offset="100%" stop-color="#d8c8a9" />
+          </linearGradient>
+          <linearGradient id="hIvoryDim" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#f8f5ef" />
+            <stop offset="100%" stop-color="#e5dfd3" />
+          </linearGradient>
+          <filter id="hDrop" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="1.5" dy="2.5" stdDeviation="2" flood-color="#3b2f21" flood-opacity="0.28" />
+          </filter>
+        </defs>
+
+        <!-- 背景：右手のうっすら輪郭シルエット（左＝小指側、右＝親指側） -->
+        <path d="M 78 392 C 74 332, 66 254, 62 190 C 56 120, 62 56, 86 30 L 304 30 C 330 78, 356 112, 366 154 C 350 202, 316 248, 304 316 L 298 392 Z"
+              fill="#f5efe6" opacity="0.55" stroke="#e2d5c1" stroke-width="1.5" />
+
+        <text x="16" y="19" font-size="8.6" font-weight="900" fill="#64748b">◀ 尺側（小指側）</text>
+        <text x="364" y="19" text-anchor="end" font-size="8.6" font-weight="900" fill="#0369a1">橈側（親指側） ▶</text>
+
+        <!-- 上端：第5〜第1中手骨（リアルな骨端の膨らみと骨幹のくびれ） -->
+        <!-- 第5中手骨（最左） -->
+        <path d="M 80 42 C 92 40, 100 48, 104 68 L 122 150 C 126 164, 114 176, 100 174 C 88 172, 86 158, 92 146 L 80 70 C 74 54, 72 44, 80 42 Z"
+              fill="${bgFill("mc5")}" stroke="${bgStroke("mc5")}" stroke-width="1.6" />
+        <text x="95" y="110" text-anchor="middle" font-size="8" font-weight="800" fill="#645340">Ⅴ</text>
+
+        <!-- 第4中手骨 -->
+        <path d="M 122 36 C 134 34, 142 42, 144 62 L 154 148 C 156 162, 146 172, 134 170 C 122 168, 122 156, 128 144 L 120 64 C 116 48, 114 38, 122 36 Z"
+              fill="${bgFill("mc4")}" stroke="${bgStroke("mc4")}" stroke-width="1.6" />
+        <text x="136" y="106" text-anchor="middle" font-size="8" font-weight="800" fill="#645340">Ⅳ</text>
+
+        <!-- 第3中手骨 -->
+        <path d="M 168 32 C 182 32, 190 40, 190 60 L 192 148 C 194 162, 184 172, 170 172 C 158 172, 158 158, 164 146 L 164 62 C 162 46, 160 34, 168 32 Z"
+              fill="${bgFill("mc3")}" stroke="${bgStroke("mc3")}" stroke-width="1.6" />
+        <text x="178" y="102" text-anchor="middle" font-size="8" font-weight="800" fill="#645340">Ⅲ</text>
+
+        <!-- 第2中手骨 -->
+        <path d="M 222 36 C 234 38, 240 48, 236 68 L 226 154 C 224 168, 212 176, 200 172 C 190 168, 194 156, 200 144 L 212 64 C 214 48, 214 36, 222 36 Z"
+              fill="${bgFill("mc2")}" stroke="${bgStroke("mc2")}" stroke-width="1.6" />
+        <text x="216" y="106" text-anchor="middle" font-size="8" font-weight="800" fill="#645340">Ⅱ</text>
+
+        <!-- 第1中手骨（右側へ斜めに開く） -->
+        <path d="M 332 96 C 344 104, 344 116, 332 132 L 288 190 C 278 204, 262 204, 254 192 C 246 180, 256 168, 268 158 L 308 108 C 316 96, 322 90, 332 96 Z"
+              fill="${bgFill("mc1")}" stroke="${bgStroke("mc1")}" stroke-width="1.6" />
+        <text x="298" y="152" text-anchor="middle" font-size="8.2" font-weight="800" fill="#645340">Ⅰ中手</text>
+
+        <!-- 下端：尺骨遠位端（左・細い）＆ 橈骨遠位端（右・太く茎状突起） -->
+        <path d="M 94 316 C 102 308, 126 308, 136 318 C 142 328, 134 342, 132 356 L 134 394 L 94 394 L 98 352 C 92 340, 88 324, 94 316 Z"
+              fill="url(#hIvory)" stroke="#786652" stroke-width="1.6" />
+        <text x="114" y="366" text-anchor="middle" font-size="9.5" font-weight="900" fill="#645340">尺骨</text>
+
+        <path d="M 146 314 C 174 306, 228 308, 258 294 C 270 288, 276 300, 272 318 C 266 340, 260 364, 262 394 L 154 394 C 154 364, 142 332, 146 314 Z"
+              fill="${bgFill("radius")}" stroke="${bgStroke("radius")}" stroke-width="1.7" />
+        <text x="208" y="360" text-anchor="middle" font-size="10" font-weight="900" fill="#5c4b37">橈骨</text>
+
+        <!-- =====================================================
+             8個の手根骨（有機的パスでパズル状に密着配置）
+             ===================================================== -->
+        <!-- 遠位列：有鉤骨（左・尺側） -->
+        <g class="tap-part" data-part="hamate">
+          <path d="M 102 180 C 118 172, 144 172, 152 184 L 156 238 C 146 254, 120 256, 108 242 C 98 228, 94 196, 102 180 Z"
+                fill="${boneFill("hamate")}" stroke="${boneStroke("hamate")}" stroke-width="${boneSw("hamate")}" />
+          <!-- 有鉤骨鉤の輪郭線 -->
+          <ellipse cx="122" cy="228" rx="9" ry="12" fill="none" stroke="#5c4b37" stroke-width="1.2" opacity="0.65" />
+          <text x="128" y="212" text-anchor="middle" font-size="8.6" font-weight="900" fill="#3b2f21">${lbl("有鉤骨")}</text>
+        </g>
+
+        <!-- 遠位列：有頭骨（中央・最大） -->
+        <g class="tap-part" data-part="capitate">
+          <path d="M 154 182 C 166 172, 188 172, 198 184 L 200 248 C 194 266, 170 268, 158 254 L 154 226 Z"
+                fill="${boneFill("capitate")}" stroke="${boneStroke("capitate")}" stroke-width="${boneSw("capitate")}" />
+          <text x="177" y="220" text-anchor="middle" font-size="8.8" font-weight="900" fill="#3b2f21">${lbl("有頭骨")}</text>
+        </g>
+
+        <!-- 遠位列：小菱形骨（有頭骨と大菱形骨の間の小さなくさび型） -->
+        <g class="tap-part" data-part="trapezoid">
+          <path d="M 200 182 C 214 176, 232 182, 236 196 L 228 232 C 216 238, 202 234, 199 220 Z"
+                fill="${boneFill("trapezoid")}" stroke="${boneStroke("trapezoid")}" stroke-width="${boneSw("trapezoid")}" />
+          <text x="218" y="210" text-anchor="middle" font-size="7.8" font-weight="900" fill="#3b2f21">${lbl("小菱")}</text>
+        </g>
+
+        <!-- 遠位列：大菱形骨（最右・第1中手骨根元） -->
+        <g class="tap-part" data-part="trapezium">
+          <path d="M 238 192 C 254 186, 280 198, 282 222 C 282 246, 260 258, 238 252 C 228 246, 228 228, 234 212 Z"
+                fill="${boneFill("trapezium")}" stroke="${boneStroke("trapezium")}" stroke-width="${boneSw("trapezium")}" />
+          <text x="258" y="226" text-anchor="middle" font-size="8.4" font-weight="900" fill="#3b2f21">${lbl("大菱形")}</text>
+        </g>
+
+        <!-- 近位列：舟状骨（右・斜めにカーブしたそら豆型） -->
+        <g class="tap-part" data-part="scaphoid">
+          <path d="M 202 236 C 216 230, 236 242, 240 264 C 244 286, 226 302, 204 298 C 192 294, 192 276, 198 258 Z"
+                fill="${boneFill("scaphoid")}" stroke="${boneStroke("scaphoid")}" stroke-width="${boneSw("scaphoid")}" />
+          <text x="218" y="274" text-anchor="middle" font-size="8.5" font-weight="900" fill="#3b2f21">${lbl("舟状骨")}</text>
+        </g>
+
+        <!-- 近位列：月状骨（中央・三日月〜台形） -->
+        <g class="tap-part" data-part="lunate">
+          <path d="M 152 256 C 166 266, 186 266, 196 258 L 198 296 C 180 306, 152 304, 144 290 C 140 280, 144 264, 152 256 Z"
+                fill="${boneFill("lunate")}" stroke="${boneStroke("lunate")}" stroke-width="${boneSw("lunate")}" />
+          <text x="171" y="286" text-anchor="middle" font-size="8.6" font-weight="900" fill="#3b2f21">${lbl("月状骨")}</text>
+        </g>
+
+        <!-- 近位列：三角骨（左・尺側） -->
+        <g class="tap-part" data-part="triquetrum">
+          <path d="M 102 246 C 118 246, 142 252, 148 266 C 148 282, 134 294, 114 292 C 98 290, 92 266, 102 246 Z"
+                fill="${boneFill("triquetrum")}" stroke="${boneStroke("triquetrum")}" stroke-width="${boneSw("triquetrum")}" />
+          <text x="128" y="274" text-anchor="middle" font-size="8" font-weight="900" fill="#3b2f21">${lbl("三角")}</text>
+        </g>
+
+        <!-- 近位列：豆状骨（三角骨の掌側面に重なる種子骨・ドロップシャドウ付き） -->
+        <g class="tap-part" data-part="pisiform" filter="url(#hDrop)">
+          <ellipse cx="106" cy="272" rx="16" ry="19"
+                   fill="${boneFill("pisiform")}" stroke="${boneStroke("pisiform")}" stroke-width="${boneSw("pisiform")}" />
+          <text x="106" y="276" text-anchor="middle" font-size="8.2" font-weight="900" fill="#3b2f21">${lbl("豆状")}</text>
+        </g>
+
+        ${arrowTarget === "trapezoid" ? `
+          <line x1="258" y1="142" x2="226" y2="196" stroke="#dc2626" stroke-width="4.2" stroke-linecap="round" />
+          <polygon points="220,206 234,196 222,188" fill="#dc2626" />
+          <text x="266" y="138" font-size="9.5" font-weight="900" fill="#dc2626">矢印の骨は？</text>
+        ` : ""}
+      `;
+    }
+
+    /* =========================================================================
+       8. リアルSVG③：🦶 足根骨（7個・右足背側面：右＝内側/母趾、左＝外側/小趾）
+          viewBox="0 0 380 430"
+       ========================================================================= */
+    function buildFootSvg(selId, showLines, isQuiz = false, fb = null) {
+      const selObj = (!isQuiz && selId) ? FOOT_BONES[selId] : null;
+      const boneFill = (id) => {
+        if (fb && fb.target === id) return "#bbf7d0";
+        if (fb && fb.wrong === id)  return "#fecaca";
+        if (isQuiz) return "url(#fIvory)";
+        if (id === selId) return "#fdba74";
+        if (selObj && selObj.adj.includes(id)) return "#86efac";
+        return "url(#fIvoryDim)";
+      };
+      const boneStroke = (id) => {
+        if (fb && fb.target === id) return "#15803d";
+        if (fb && fb.wrong === id)  return "#b91c1c";
+        if (isQuiz) return "#5c4b37";
+        if (id === selId) return "#c2410c";
+        if (selObj && selObj.adj.includes(id)) return "#15803d";
+        return "#948470";
+      };
+      const boneSw = (id) => (id === selId || (fb && (fb.target === id || fb.wrong === id))) ? 2.6 : 1.7;
+      const bgFill = (id) => (!isQuiz && selObj && selObj.adj.includes(id)) ? "#bbf7d0" : "url(#fIvory)";
+      const bgStroke = (id) => (!isQuiz && selObj && selObj.adj.includes(id)) ? "#15803d" : "#786652";
+      const lbl = (t) => isQuiz ? "" : t;
+
+      return `
+        <defs>
+          <linearGradient id="fIvory" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fffef9" />
+            <stop offset="55%" stop-color="#f4ebd9" />
+            <stop offset="100%" stop-color="#d8c8a9" />
+          </linearGradient>
+          <linearGradient id="fIvoryDim" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#f8f5ef" />
+            <stop offset="100%" stop-color="#e5dfd3" />
+          </linearGradient>
+          <filter id="fDrop" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="1.5" dy="3" stdDeviation="2.5" flood-color="#3b2f21" flood-opacity="0.28" />
+          </filter>
+        </defs>
+
+        <!-- 背景：右足部のうっすら輪郭シルエット -->
+        <path d="M 118 416 C 98 380, 92 290, 82 224 C 72 156, 78 60, 114 34 L 278 30 C 306 58, 304 166, 286 244 C 270 318, 246 394, 210 416 Z"
+              fill="#f5efe6" opacity="0.55" stroke="#e2d5c1" stroke-width="1.5" />
+
+        <text x="16" y="18" font-size="8.6" font-weight="900" fill="#64748b">◀ 外側（小趾側）</text>
+        <text x="364" y="18" text-anchor="end" font-size="8.6" font-weight="900" fill="#0369a1">内側（母趾側） ▶</text>
+
+        <!-- 上部：第5〜第1中足骨（第5中足骨粗面の張り出し、第2中足骨の鍵穴はまり込み、太い第1中足骨） -->
+        <!-- 第5中足骨（最左・粗面付き） -->
+        <path d="M 96 60 C 106 58, 112 66, 114 82 L 122 178 C 124 192, 112 206, 98 206 C 84 206, 82 192, 94 176 L 96 84 C 92 70, 90 62, 96 60 Z"
+              fill="${bgFill("mt5")}" stroke="${bgStroke("mt5")}" stroke-width="1.6" />
+        <text x="106" y="132" text-anchor="middle" font-size="8" font-weight="800" fill="#645340">Ⅴ</text>
+
+        <!-- 第4中足骨 -->
+        <path d="M 128 48 C 138 46, 144 54, 144 70 L 152 170 C 154 184, 144 194, 134 192 C 124 190, 124 178, 128 166 L 126 72 C 122 58, 122 50, 128 48 Z"
+              fill="${bgFill("mt4")}" stroke="${bgStroke("mt4")}" stroke-width="1.6" />
+        <text x="138" y="122" text-anchor="middle" font-size="8" font-weight="800" fill="#645340">Ⅳ</text>
+
+        <!-- 第3中足骨 -->
+        <path d="M 162 40 C 172 38, 178 46, 178 62 L 182 164 C 184 178, 174 188, 164 186 C 154 184, 154 172, 158 160 L 158 64 C 156 50, 156 42, 162 40 Z"
+              fill="${bgFill("mt3")}" stroke="${bgStroke("mt3")}" stroke-width="1.6" />
+        <text x="170" y="116" text-anchor="middle" font-size="8" font-weight="800" fill="#645340">Ⅲ</text>
+
+        <!-- 第2中足骨（深くはまり込むリスフラン鍵穴構造！） -->
+        <path d="M 196 34 C 206 34, 212 42, 212 58 L 214 178 C 214 190, 204 196, 196 196 C 188 196, 188 186, 190 174 L 192 60 C 190 46, 190 36, 196 34 Z"
+              fill="${bgFill("mt2")}" stroke="${bgStroke("mt2")}" stroke-width="1.6" />
+        <text x="202" y="114" text-anchor="middle" font-size="8" font-weight="800" fill="#645340">Ⅱ</text>
+
+        <!-- 第1中足骨（最右・太くたくましい） -->
+        <path d="M 234 40 C 254 38, 266 50, 266 72 L 264 156 C 266 174, 254 186, 236 184 C 224 182, 224 166, 228 152 L 230 72 C 226 54, 224 42, 234 40 Z"
+              fill="${bgFill("mt1")}" stroke="${bgStroke("mt1")}" stroke-width="1.7" />
+        <text x="247" y="114" text-anchor="middle" font-size="8.6" font-weight="900" fill="#5c4b37">Ⅰ中足</text>
+
+        <!-- =====================================================
+             7個の足根骨（有機的パス＋立体陰影）
+             ===================================================== -->
+        <!-- 1. 踵骨（後方へ大きく伸びるかかと） -->
+        <g class="tap-part" data-part="calcaneus">
+          <path d="M 114 268 C 138 256, 186 258, 210 282 C 224 316, 222 388, 184 404 C 148 416, 114 394, 112 344 C 110 310, 108 282, 114 268 Z"
+                fill="${boneFill("calcaneus")}" stroke="${boneStroke("calcaneus")}" stroke-width="${boneSw("calcaneus")}" />
+          <text x="166" y="366" text-anchor="middle" font-size="10" font-weight="900" fill="#3b2f21">${lbl("踵骨")}</text>
+        </g>
+
+        <!-- 2. 立方骨（外側・踵骨前方＆第4/5中足骨後方） -->
+        <g class="tap-part" data-part="cuboid">
+          <path d="M 98 206 C 116 196, 146 192, 158 198 L 164 256 C 146 266, 116 268, 104 256 C 96 244, 94 222, 98 206 Z"
+                fill="${boneFill("cuboid")}" stroke="${boneStroke("cuboid")}" stroke-width="${boneSw("cuboid")}" />
+          <text x="130" y="234" text-anchor="middle" font-size="9" font-weight="900" fill="#3b2f21">${lbl("立方骨")}</text>
+        </g>
+
+        <!-- 3. 外側楔状骨（立方骨と中間楔状骨の間） -->
+        <g class="tap-part" data-part="cun3">
+          <path d="M 160 190 L 188 188 L 190 232 L 164 236 Z"
+                fill="${boneFill("cun3")}" stroke="${boneStroke("cun3")}" stroke-width="${boneSw("cun3")}" />
+          <text x="175" y="216" text-anchor="middle" font-size="7.8" font-weight="900" fill="#3b2f21">${lbl("外楔")}</text>
+        </g>
+
+        <!-- 4. 中間楔状骨（最も短く奥に引っ込んだくさび形） -->
+        <g class="tap-part" data-part="cun2">
+          <path d="M 190 198 L 216 198 L 218 230 L 190 232 Z"
+                fill="${boneFill("cun2")}" stroke="${boneStroke("cun2")}" stroke-width="${boneSw("cun2")}" />
+          <text x="204" y="218" text-anchor="middle" font-size="7.6" font-weight="900" fill="#3b2f21">${lbl("中楔")}</text>
+        </g>
+
+        <!-- 5. 内側楔状骨（最内側・最大） -->
+        <g class="tap-part" data-part="cun1">
+          <path d="M 218 186 C 234 182, 260 184, 264 196 L 260 238 C 244 242, 224 238, 218 230 Z"
+                fill="${boneFill("cun1")}" stroke="${boneStroke("cun1")}" stroke-width="${boneSw("cun1")}" />
+          <text x="242" y="216" text-anchor="middle" font-size="8.2" font-weight="900" fill="#3b2f21">${lbl("内側楔")}</text>
+        </g>
+
+        <!-- 6. 舟状骨（距骨頭の前方で舟のように湾曲＋内側に舟状骨粗面） -->
+        <g class="tap-part" data-part="navicular">
+          <path d="M 166 238 C 194 232, 238 236, 266 244 C 272 254, 264 268, 248 268 C 218 264, 186 262, 166 258 Z"
+                fill="${boneFill("navicular")}" stroke="${boneStroke("navicular")}" stroke-width="${boneSw("navicular")}" />
+          <text x="218" y="256" text-anchor="middle" font-size="8.6" font-weight="900" fill="#3b2f21">${lbl("舟状骨")}</text>
+        </g>
+
+        <!-- 7. 距骨（踵骨の前内上方に重なる距骨滑車・頸・頭＋ドロップシャドウ） -->
+        <g class="tap-part" data-part="talus" filter="url(#fDrop)">
+          <path d="M 176 262 C 198 258, 234 264, 238 282 C 240 302, 228 334, 200 340 C 174 344, 158 320, 162 292 C 164 276, 168 266, 176 262 Z"
+                fill="${boneFill("talus")}" stroke="${boneStroke("talus")}" stroke-width="${boneSw("talus")}" />
+          <text x="198" y="306" text-anchor="middle" font-size="9.5" font-weight="900" fill="#3b2f21">${lbl("距骨")}</text>
+        </g>
+
+        ${showLines && !isQuiz ? `
+          <!-- リスフラン関節線 -->
+          <path d="M 86 204 L 158 192 L 188 188 L 190 198 L 216 198 L 218 186 L 274 188" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="5,3" />
+          <text x="328" y="192" text-anchor="middle" font-size="7.8" font-weight="900" fill="#dc2626">リスフラン関節</text>
+          <!-- ショパール関節線 -->
+          <path d="M 90 264 Q 166 266, 272 268" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="5,3" />
+          <text x="328" y="272" text-anchor="middle" font-size="7.8" font-weight="900" fill="#7c3aed">ショパール関節</text>
+        ` : ""}
+      `;
+    }
+
+    function renderAdjMapView() {
+      const isHand = adjMode === "hand";
+      document.getElementById("adjHandBtn").className = "mode-pill-btn" + (isHand ? " active-blue" : "");
+      document.getElementById("adjFootBtn").className = "mode-pill-btn" + (!isHand ? " active-blue" : "");
+      const flBtn = document.getElementById("footLineToggle");
+      flBtn.style.display = isHand ? "none" : "inline-block";
+      flBtn.classList.toggle("on", showFootLines);
+      flBtn.textContent = showFootLines ? "📍 ショパール・リスフラン線 ON" : "📍 関節線 OFF";
+
+      const svg = document.getElementById("adjMapSvg");
+      svg.setAttribute("viewBox", isHand ? "0 0 380 400" : "0 0 380 430");
+      svg.innerHTML = isHand ? buildHandSvg(selectedHandBone, false, null, null) : buildFootSvg(selectedFootBone, showFootLines, false, null);
+      svg.querySelectorAll(".tap-part").forEach(el => {
+        el.onclick = () => {
+          playSound("tap");
+          if (isHand) selectedHandBone = el.dataset.part;
+          else selectedFootBone = el.dataset.part;
+          renderAdjMapView();
+        };
+      });
+
+      const d = isHand ? HAND_BONES[selectedHandBone] : FOOT_BONES[selectedFootBone];
+      const nameMap = {
+        radius:"橈骨", mc1:"第1中手骨", mc2:"第2中手骨", mc3:"第3中手骨", mc4:"第4中手骨", mc5:"第5中手骨",
+        mt1:"第1中足骨", mt2:"第2中足骨", mt3:"第3中足骨", mt4:"第4中足骨", mt5:"第5中足骨",
+        ...Object.fromEntries(Object.entries(HAND_BONES).map(([k,v])=>[k,v.name])),
+        ...Object.fromEntries(Object.entries(FOOT_BONES).map(([k,v])=>[k,v.name]))
+      };
+      const adjNames = d.adj.map(k => nameMap[k] || k).join("・");
+      document.getElementById("adjDetailCard").innerHTML = `
+        <div class="detail-head"><span class="detail-title">${escapeHtml(d.name)}</span><span class="pill-tag">${escapeHtml(d.row)}</span></div>
+        <div><strong style="color:#15803d;">🟢 接している骨：</strong>${escapeHtml(adjNames)}</div>
+        <div><strong style="color:#b91c1c;">❌ 接しない代表：</strong>${escapeHtml(d.nonAdj)}</div>
+        <div style="color:var(--primary-dark); font-weight:800;">💡 ${escapeHtml(d.note)}</div>
+      `;
+    }
+
+    /* =========================================================================
+       9. リアルSVG④：🦴 部位別解剖（上腕骨遠位部・頸椎C1/C2/C7・大腿骨）
+       ========================================================================= */
+    function buildHumerusSvg(selId, isQuiz = false, fb = null, arrowCap = false) {
+      const hi = (id, def) => (fb && fb.target === id) ? "#16a34a" : ((fb && fb.wrong === id) ? "#dc2626" : (selId === id ? "#c2410c" : def));
+      const sw = (id) => (fb && (fb.target === id || fb.wrong === id)) ? 3.2 : (selId === id ? 2.6 : 1.5);
+      const lbl = (t) => (isQuiz || arrowCap) ? "" : t;
+
+      return `
+        <defs>
+          <linearGradient id="humIvory" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#e8d8ba" />
+            <stop offset="40%" stop-color="#fffdf7" />
+            <stop offset="78%" stop-color="#f2e4c9" />
+            <stop offset="100%" stop-color="#c9b28a" />
+          </linearGradient>
+          <radialGradient id="capCart" cx="38%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#e0f2fe" />
+            <stop offset="55%" stop-color="#99d5c9" />
+            <stop offset="100%" stop-color="#5ea89b" />
+          </radialGradient>
+          <linearGradient id="trocCart" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#fed7aa" />
+            <stop offset="55%" stop-color="#fb923c" />
+            <stop offset="100%" stop-color="#c2410c" />
+          </linearGradient>
+          <radialGradient id="fossaShade" cx="50%" cy="50%" r="55%">
+            <stop offset="0%" stop-color="#b89f78" stop-opacity="0.72" />
+            <stop offset="100%" stop-color="#f2e4c9" stop-opacity="0.1" />
+          </radialGradient>
+        </defs>
+
+        <!-- 左側：右肘 前面観（左＝外側・親指側、右＝内側） -->
+        <text x="102" y="17" text-anchor="middle" font-size="9.2" font-weight="900" fill="#0369a1">前面観（右肘：左＝外側／右＝内側）</text>
+
+        <!-- 下側の半透明な橈骨＆尺骨（肘関節の位置関係ガイド） -->
+        <g opacity="0.48">
+          <!-- 橈骨頭＋橈骨近位部（左・小頭の下） -->
+          <path d="M 54 196 C 54 188, 92 188, 92 196 L 90 206 C 84 214, 82 224, 84 242 L 86 278 L 58 278 L 62 238 C 62 222, 58 214, 54 206 Z"
+                fill="url(#humIvory)" stroke="#786652" stroke-width="1.3" />
+          <ellipse cx="73" cy="196" rx="18" ry="5" fill="#99d5c9" stroke="#5ea89b" stroke-width="1" />
+          <text x="72" y="264" text-anchor="middle" font-size="7.5" font-weight="800" fill="#475569">橈骨</text>
+
+          <!-- 尺骨の鉤状突起＋尺骨近位部（右・滑車の下） -->
+          <path d="M 98 196 Q 118 186, 140 198 C 142 212, 134 226, 132 246 L 130 278 L 98 278 L 98 232 C 94 218, 94 204, 98 196 Z"
+                fill="url(#humIvory)" stroke="#786652" stroke-width="1.3" />
+          <path d="M 100 198 Q 118 190, 138 200" fill="none" stroke="#ea580c" stroke-width="2" />
+          <text x="115" y="264" text-anchor="middle" font-size="7.5" font-weight="800" fill="#475569">尺骨</text>
+        </g>
+
+        <!-- 上腕骨遠位部 前面ベース -->
+        <path d="M 80 26 L 122 26 C 122 72, 132 108, 158 134 C 169 144, 166 160, 152 164 L 146 184 C 128 194, 104 192, 94 182 C 82 192, 58 190, 52 174 L 48 160 C 38 156, 38 142, 48 132 C 70 108, 80 72, 80 26 Z"
+              fill="url(#humIvory)" stroke="#4a3b2a" stroke-width="1.8" stroke-linejoin="round" />
+
+        <!-- 橈骨窩・鉤突窩（前面の立体的な凹み） -->
+        <g class="tap-part" data-part="h_fossa">
+          <ellipse cx="75" cy="144" rx="13" ry="9" fill="url(#fossaShade)" stroke="${hi("h_fossa","none")}" stroke-width="${selId==="h_fossa"?2:0}" />
+          <ellipse cx="116" cy="138" rx="16" ry="12" fill="url(#fossaShade)" stroke="${hi("h_fossa","none")}" stroke-width="${selId==="h_fossa"?2:0}" />
+          ${!isQuiz && !arrowCap ? `<text x="150" y="96" text-anchor="middle" font-size="7.4" font-weight="800" fill="#786246">鉤突窩</text><line x1="126" y1="130" x2="146" y2="100" stroke="#9a8265" stroke-width="0.9" />` : ""}
+        </g>
+
+        <!-- 外側上顆（左） -->
+        <g class="tap-part" data-part="h_lat">
+          <path d="M 48 132 C 37 142, 37 156, 48 162 L 60 154 Z"
+                fill="#efe3cb" stroke="${hi("h_lat","#4a3b2a")}" stroke-width="${sw("h_lat")}" />
+          <text x="24" y="128" text-anchor="middle" font-size="7.8" font-weight="900" fill="#4a3b2a">${lbl("外側上顆")}</text>
+        </g>
+
+        <!-- 内側上顆（右・大きく突出） -->
+        <g class="tap-part" data-part="h_med">
+          <path d="M 152 130 C 170 140, 170 160, 150 166 L 140 152 Z"
+                fill="#efe3cb" stroke="${hi("h_med","#4a3b2a")}" stroke-width="${sw("h_med")}" />
+          <text x="178" y="132" text-anchor="middle" font-size="7.8" font-weight="900" fill="#4a3b2a">${lbl("内側上顆")}</text>
+        </g>
+
+        <!-- 上腕骨小頭（左・球状の青緑軟骨面） -->
+        <g class="tap-part" data-part="h_cap">
+          <path d="M 56 172 C 54 156, 70 150, 82 154 C 94 158, 96 176, 86 186 C 74 192, 58 186, 56 172 Z"
+                fill="${selId==="h_cap" ? "#fdba74" : "url(#capCart)"}" stroke="${hi("h_cap","#115e59")}" stroke-width="${sw("h_cap")}" />
+          <ellipse cx="69" cy="164" rx="5" ry="3" fill="#ffffff" opacity="0.45" />
+          <text x="34" y="206" text-anchor="middle" font-size="8.2" font-weight="900" fill="#0f766e">${lbl("上腕骨小頭")}</text>
+          ${!isQuiz && !arrowCap ? `<line x1="48" y1="196" x2="62" y2="184" stroke="#0f766e" stroke-width="1" />` : ""}
+        </g>
+
+        <!-- 上腕骨滑車（右・糸巻き状のオレンジ軟骨面） -->
+        <g class="tap-part" data-part="h_troc">
+          <path d="M 96 158 C 108 164, 124 162, 138 154 C 146 164, 146 182, 138 188 C 124 194, 110 186, 96 190 C 92 180, 92 166, 96 158 Z"
+                fill="${selId==="h_troc" ? "#fde047" : "url(#trocCart)"}" stroke="${hi("h_troc","#9a3412")}" stroke-width="${sw("h_troc")}" />
+          <text x="164" y="206" text-anchor="middle" font-size="8.2" font-weight="900" fill="#c2410c">${lbl("上腕骨滑車")}</text>
+          ${!isQuiz && !arrowCap ? `<line x1="150" y1="196" x2="136" y2="184" stroke="#c2410c" stroke-width="1" />` : ""}
+        </g>
+
+        <!-- 区切り線 -->
+        <line x1="198" y1="26" x2="198" y2="278" stroke="#e2e8f0" stroke-width="1.2" stroke-dasharray="4,3" />
+
+        <!-- 右側：右肘 後面観 -->
+        <text x="292" y="17" text-anchor="middle" font-size="9.2" font-weight="900" fill="#0f766e">後面観（右肘）</text>
+
+        <path d="M 270 26 L 312 26 C 312 72, 322 108, 344 134 C 354 144, 352 158, 340 162 L 334 186 C 314 196, 274 196, 254 186 L 248 164 C 232 158, 230 142, 242 132 C 262 108, 270 72, 270 26 Z"
+              fill="url(#humIvory)" stroke="#4a3b2a" stroke-width="1.8" stroke-linejoin="round" />
+
+        <!-- 肘頭窩（後面中央の深くくぼんだ窩） -->
+        <g class="tap-part" data-part="h_olec">
+          <path d="M 268 148 C 268 126, 314 126, 314 148 C 314 166, 298 172, 291 172 C 284 172, 268 166, 268 148 Z"
+                fill="url(#fossaShade)" stroke="${hi("h_olec","#5c4b37")}" stroke-width="${sw("h_olec")}" />
+          <text x="291" y="152" text-anchor="middle" font-size="8.4" font-weight="900" fill="#3b2f21">${lbl("肘頭窩")}</text>
+        </g>
+
+        <!-- 後面の内側上顆（左に大きく張り出し・尺骨神経溝の影） -->
+        <g class="tap-part" data-part="h_med">
+          <path d="M 242 132 C 228 142, 228 160, 248 166 L 258 152 Z"
+                fill="#efe3cb" stroke="${hi("h_med","#4a3b2a")}" stroke-width="${sw("h_med")}" />
+          <path d="M 248 164 Q 254 174, 256 184" fill="none" stroke="#9a8265" stroke-width="2" />
+          <text x="228" y="182" text-anchor="middle" font-size="7.4" font-weight="800" fill="#5c4b37">${lbl("内側上顆")}</text>
+        </g>
+
+        <!-- 後面の下縁：上腕骨滑車 -->
+        <g class="tap-part" data-part="h_troc">
+          <path d="M 262 174 Q 291 182, 320 174 L 322 190 Q 291 198, 260 190 Z"
+                fill="url(#trocCart)" stroke="${hi("h_troc","#9a3412")}" stroke-width="${sw("h_troc")}" />
+          <text x="291" y="212" text-anchor="middle" font-size="8" font-weight="900" fill="#c2410c">${lbl("上腕骨滑車(後面)")}</text>
+        </g>
+
+        ${arrowCap ? `
+          <line x1="22" y1="224" x2="58" y2="188" stroke="#dc2626" stroke-width="4.4" stroke-linecap="round" />
+          <polygon points="66,180 50,186 60,196" fill="#dc2626" />
+          <rect x="10" y="226" width="96" height="22" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" />
+          <text x="58" y="241" text-anchor="middle" font-size="9.5" font-weight="900" fill="#b91c1c">矢印の部位は？</text>
+        ` : ""}
+      `;
+    }
+
+    function buildCervicalSvg(subMode, selId) {
+      const hi = (id, def) => selId === id ? "#c2410c" : def;
+      const sw = (id) => selId === id ? 2.6 : 1.7;
+      const defs = `
+        <defs>
+          <linearGradient id="cervBone" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fffef9" />
+            <stop offset="55%" stop-color="#f2e6cf" />
+            <stop offset="100%" stop-color="#cbb892" />
+          </linearGradient>
+          <radialGradient id="facetShade" cx="50%" cy="45%" r="55%">
+            <stop offset="0%" stop-color="#e2e8f0" />
+            <stop offset="100%" stop-color="#94a3b8" />
+          </radialGradient>
+          <pattern id="cSpongy" width="8" height="8" patternUnits="userSpaceOnUse">
+            <rect width="8" height="8" fill="#efe4ce" />
+            <circle cx="2" cy="2" r="1" fill="#8c6239" opacity="0.45" />
+            <circle cx="6" cy="5" r="1.2" fill="#6b4423" opacity="0.38" />
+          </pattern>
+        </defs>`;
+
+      if (subMode === "c1") {
+        // 第1頸椎（環椎・上面観：下＝前、上＝後）
+        return `${defs}
+          <text x="190" y="18" text-anchor="middle" font-size="9.8" font-weight="900" fill="#0369a1">第1頸椎（環椎・上面観：下＝前／上＝後）</text>
+          <g class="tap-part" data-part="c1">
+            <!-- 外郭リング（後弓［上］・左右横突起・前弓［下］・前結節） -->
+            <path d="M 190 44
+                     C 232 44, 266 78, 274 120
+                     L 314 142 C 326 148, 326 164, 312 172 L 268 184
+                     C 252 204, 224 212, 198 214 L 190 220 L 182 214
+                     C 156 212, 128 204, 112 184 L 68 172
+                     C 54 164, 54 148, 66 142 L 106 120
+                     C 114 78, 148 44, 190 44 Z"
+                  fill="url(#cervBone)" stroke="${hi("c1","#4a3b2a")}" stroke-width="${sw("c1")}" stroke-linejoin="round" />
+
+            <!-- 中央の大きな椎孔 -->
+            <path d="M 190 74 C 222 74, 244 102, 240 138 C 236 170, 216 194, 190 194 C 164 194, 144 170, 140 138 C 136 102, 158 74, 190 74 Z"
+                  fill="#f8fafc" stroke="#5c4b37" stroke-width="1.6" />
+
+            <!-- 左右のそら豆型の上関節窩（外側塊上面） -->
+            <path d="M 122 128 C 134 124, 146 138, 146 158 C 146 176, 134 188, 120 182 C 108 176, 108 134, 122 128 Z"
+                  fill="url(#facetShade)" stroke="#475569" stroke-width="1.3" />
+            <path d="M 258 128 C 246 124, 234 138, 234 158 C 234 176, 246 188, 260 182 C 272 176, 272 134, 258 128 Z"
+                  fill="url(#facetShade)" stroke="#475569" stroke-width="1.3" />
+
+            <!-- 左右の丸い横突孔 -->
+            <ellipse cx="88" cy="156" rx="13" ry="10" fill="#f8fafc" stroke="#5c4b37" stroke-width="1.5" />
+            <ellipse cx="292" cy="156" rx="13" ry="10" fill="#f8fafc" stroke="#5c4b37" stroke-width="1.5" />
+
+            <!-- 前弓内面の歯突起窩 -->
+            <ellipse cx="190" cy="197" rx="14" ry="4.5" fill="#cbd5e1" stroke="#64748b" stroke-width="1" />
+
+            <!-- 引き出しラベル -->
+            <text x="112" y="54" text-anchor="middle" font-size="8.6" font-weight="900" fill="#334155">後弓</text>
+            <line x1="128" y1="54" x2="152" y2="66" stroke="#64748b" stroke-width="1" />
+
+            <text x="334" y="106" text-anchor="middle" font-size="8.6" font-weight="900" fill="#0369a1">横突孔</text>
+            <line x1="322" y1="112" x2="298" y2="148" stroke="#0369a1" stroke-width="1" />
+
+            <text x="42" y="114" text-anchor="middle" font-size="8.6" font-weight="900" fill="#334155">横突起</text>
+            <line x1="56" y1="120" x2="72" y2="142" stroke="#64748b" stroke-width="1" />
+
+            <text x="74" y="230" text-anchor="middle" font-size="8.4" font-weight="900" fill="#475569">上関節窩</text>
+            <line x1="94" y1="220" x2="124" y2="178" stroke="#475569" stroke-width="1" />
+
+            <text x="190" y="246" text-anchor="middle" font-size="8.8" font-weight="900" fill="#c2410c">前結節・前弓（椎体なし！）</text>
+            <line x1="190" y1="234" x2="190" y2="220" stroke="#c2410c" stroke-width="1.1" />
+
+            <text x="308" y="226" text-anchor="middle" font-size="8.4" font-weight="900" fill="#0f766e">歯突起窩</text>
+            <line x1="284" y1="222" x2="204" y2="198" stroke="#0f766e" stroke-width="1" />
+          </g>`;
+      } else if (subMode === "c2") {
+        // 第2頸椎（軸椎・側面観：左＝前、右＝後）
+        return `${defs}
+          <text x="190" y="18" text-anchor="middle" font-size="9.8" font-weight="900" fill="#0f766e">第2頸椎（軸椎・側面観：左＝前／右＝後）</text>
+          <g class="tap-part" data-part="c2">
+            <!-- 軸椎のリアルな側面輪郭（歯突起・椎体・椎弓・下関節突起・太い棘突起） -->
+            <path d="M 116 112
+                     L 124 58 C 128 38, 148 36, 156 54 C 162 66, 158 88, 158 106
+                     C 182 118, 206 130, 230 124
+                     C 250 108, 272 104, 286 122 C 300 140, 306 164, 294 180
+                     C 278 192, 248 182, 224 180
+                     L 210 202 C 202 212, 184 206, 174 190
+                     L 164 176 C 148 188, 126 192, 112 198
+                     C 100 186, 100 156, 112 138 Z"
+                  fill="url(#cervBone)" stroke="${hi("c2","#4a3b2a")}" stroke-width="${sw("c2")}" stroke-linejoin="round" />
+
+            <!-- 歯突起の前関節面・後関節面 -->
+            <path d="M 124 62 Q 120 76, 122 92" fill="none" stroke="#64748b" stroke-width="2.4" stroke-linecap="round" />
+            <path d="M 157 74 Q 152 86, 156 98" fill="none" stroke="#64748b" stroke-width="2.4" stroke-linecap="round" />
+
+            <!-- 平坦な上関節面（基部から斜め前下へ） -->
+            <path d="M 110 126 C 124 108, 156 108, 172 122 C 164 134, 128 138, 110 126 Z"
+                  fill="url(#facetShade)" stroke="#475569" stroke-width="1.3" />
+
+            <!-- 側面の丸い横突孔＆横突起 -->
+            <ellipse cx="152" cy="148" rx="11" ry="9" fill="#f8fafc" stroke="#5c4b37" stroke-width="1.5" />
+            <path d="M 134 156 C 142 170, 158 172, 166 160" fill="none" stroke="#5c4b37" stroke-width="1.5" />
+
+            <!-- 下関節面（下方へ突き出す） -->
+            <path d="M 176 172 C 190 176, 204 190, 206 204 C 194 206, 180 194, 174 182 Z"
+                  fill="url(#facetShade)" stroke="#475569" stroke-width="1.2" />
+
+            <!-- 引き出しラベル -->
+            <text x="218" y="48" text-anchor="middle" font-size="9" font-weight="900" fill="#c2410c">歯突起</text>
+            <line x1="196" y1="48" x2="156" y2="58" stroke="#c2410c" stroke-width="1.1" />
+
+            <text x="58" y="72" text-anchor="middle" font-size="8.2" font-weight="800" fill="#475569">前関節面</text>
+            <line x1="84" y1="72" x2="120" y2="76" stroke="#64748b" stroke-width="1" />
+
+            <text x="56" y="106" text-anchor="middle" font-size="8.4" font-weight="900" fill="#0369a1">上関節面</text>
+            <line x1="84" y1="106" x2="122" y2="116" stroke="#0369a1" stroke-width="1" />
+
+            <text x="54" y="148" text-anchor="middle" font-size="8.2" font-weight="800" fill="#334155">横突孔</text>
+            <line x1="76" y1="148" x2="140" y2="148" stroke="#64748b" stroke-width="1" />
+
+            <text x="56" y="188" text-anchor="middle" font-size="8.4" font-weight="900" fill="#334155">椎体</text>
+            <line x1="74" y1="186" x2="104" y2="178" stroke="#64748b" stroke-width="1" />
+
+            <text x="190" y="236" text-anchor="middle" font-size="8.4" font-weight="900" fill="#475569">下関節面</text>
+            <line x1="190" y1="224" x2="190" y2="206" stroke="#64748b" stroke-width="1" />
+
+            <text x="336" y="148" text-anchor="middle" font-size="9" font-weight="900" fill="#0f766e">棘突起</text>
+            <line x1="316" y1="148" x2="296" y2="152" stroke="#0f766e" stroke-width="1.1" />
+          </g>`;
+      } else {
+        // 第7頸椎（隆椎・上面観：下＝前、上＝後）
+        return `${defs}
+          <text x="190" y="18" text-anchor="middle" font-size="9.8" font-weight="900" fill="#b45309">第7頸椎（隆椎・上面観：下＝前／上＝後）</text>
+          <g class="tap-part" data-part="c7">
+            <!-- 棘突起（上方へ長く真っすぐ伸び、先端は二分せず丸く太く終わる）＋椎弓＋左右横突起 -->
+            <path d="M 180 38 C 180 28, 200 28, 200 38
+                     L 204 88 C 216 110, 236 122, 260 128
+                     L 304 148 C 314 156, 312 172, 298 176 L 254 184
+                     C 242 206, 218 220, 190 220 C 162 220, 138 206, 126 184 L 82 176
+                     C 68 172, 66 156, 76 148 L 120 128
+                     C 144 122, 164 110, 176 88 Z"
+                  fill="url(#cervBone)" stroke="${hi("c7","#4a3b2a")}" stroke-width="${sw("c7")}" stroke-linejoin="round" />
+
+            <!-- 中央の丸みのある三角形の椎孔 -->
+            <path d="M 190 110 C 216 112, 234 134, 228 156 C 216 168, 164 168, 152 156 C 146 134, 164 112, 190 110 Z"
+                  fill="#f8fafc" stroke="#5c4b37" stroke-width="1.6" />
+
+            <!-- 下方（前）の横長そら豆形の椎体（緻密な縁取り＋海綿骨陰影） -->
+            <path d="M 142 176 C 166 168, 214 168, 238 176 C 244 196, 228 214, 190 214 C 152 214, 136 196, 142 176 Z"
+                  fill="url(#cSpongy)" stroke="#5c4b37" stroke-width="2.2" />
+
+            <!-- 左右の上関節突起の関節面 -->
+            <ellipse cx="144" cy="142" rx="16" ry="9" transform="rotate(-15 144 142)" fill="url(#facetShade)" stroke="#475569" stroke-width="1.2" />
+            <ellipse cx="236" cy="142" rx="16" ry="9" transform="rotate(15 236 142)" fill="url(#facetShade)" stroke="#475569" stroke-width="1.2" />
+
+            <!-- 左右の丸い横突孔 -->
+            <circle cx="116" cy="172" r="9.5" fill="#f8fafc" stroke="#5c4b37" stroke-width="1.5" />
+            <circle cx="264" cy="172" r="9.5" fill="#f8fafc" stroke="#5c4b37" stroke-width="1.5" />
+
+            <!-- 引き出しラベル -->
+            <text x="276" y="48" text-anchor="middle" font-size="9" font-weight="900" fill="#c2410c">棘突起（二分しない！）</text>
+            <line x1="216" y1="48" x2="202" y2="54" stroke="#c2410c" stroke-width="1.2" />
+
+            <text x="314" y="114" text-anchor="middle" font-size="8.4" font-weight="900" fill="#475569">上関節突起</text>
+            <line x1="286" y1="118" x2="250" y2="136" stroke="#64748b" stroke-width="1" />
+
+            <text x="324" y="206" text-anchor="middle" font-size="8.4" font-weight="900" fill="#0369a1">横突孔(動脈なし)</text>
+            <line x1="292" y1="196" x2="270" y2="178" stroke="#0369a1" stroke-width="1" />
+
+            <text x="58" y="126" text-anchor="middle" font-size="8.4" font-weight="900" fill="#334155">横突起</text>
+            <line x1="74" y1="132" x2="94" y2="146" stroke="#64748b" stroke-width="1" />
+
+            <text x="190" y="244" text-anchor="middle" font-size="8.8" font-weight="900" fill="#334155">椎体（前方）</text>
+            <line x1="190" y1="232" x2="190" y2="216" stroke="#64748b" stroke-width="1" />
+          </g>`;
+      }
+    }
+
+    function buildFemurSvg(selId) {
+      const hi = (id, def) => selId === id ? "#c2410c" : def;
+      const sw = (id) => selId === id ? 2.6 : 1.6;
+      return `
+        <defs>
+          <linearGradient id="femIvory" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#e5d6b7" />
+            <stop offset="42%" stop-color="#fffef9" />
+            <stop offset="80%" stop-color="#efe3cb" />
+            <stop offset="100%" stop-color="#c6b18b" />
+          </linearGradient>
+          <radialGradient id="femHeadG" cx="35%" cy="32%" r="65%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="60%" stop-color="#f3ead8" />
+            <stop offset="100%" stop-color="#c6b18b" />
+          </radialGradient>
+        </defs>
+
+        <!-- 左側：右大腿骨 前面観（左＝外側、右＝内側） -->
+        <text x="102" y="18" text-anchor="middle" font-size="9.5" font-weight="900" fill="#0369a1">前面観（右大腿骨）</text>
+
+        <!-- 大腿骨体（前面・長く滑らか） -->
+        <g class="tap-part" data-part="f_shaft">
+          <path d="M 88 104 L 114 104 L 122 308 L 96 308 Z"
+                fill="${selId==="f_shaft" ? "#fdba74" : "url(#femIvory)"}" stroke="${hi("f_shaft","#4a3b2a")}" stroke-width="${sw("f_shaft")}" />
+        </g>
+
+        <!-- 大腿骨頭＋大腿骨頸（前面・右上へ約125°） -->
+        <g class="tap-part" data-part="f_head">
+          <path d="M 102 68 L 126 48 L 138 66 L 116 92 Z"
+                fill="${selId==="f_head" ? "#fdba74" : "url(#femIvory)"}" stroke="${hi("f_head","#4a3b2a")}" stroke-width="${sw("f_head")}" />
+          <circle cx="136" cy="48" r="19" fill="${selId==="f_head" ? "#fdba74" : "url(#femHeadG)"}" stroke="${hi("f_head","#4a3b2a")}" stroke-width="${sw("f_head")}" />
+          <!-- 骨頭窩（内側） -->
+          <circle cx="151" cy="46" r="3" fill="#9a8265" />
+        </g>
+
+        <!-- 大転子・小転子・転子間線（前面） -->
+        <g class="tap-part" data-part="f_troc">
+          <!-- 角張った大転子（左上・外側） -->
+          <path d="M 82 52 C 92 44, 106 54, 106 74 L 106 106 L 86 106 C 78 90, 74 64, 82 52 Z"
+                fill="${selId==="f_troc" ? "#fdba74" : "url(#femIvory)"}" stroke="${hi("f_troc","#4a3b2a")}" stroke-width="${sw("f_troc")}" />
+          <!-- 小転子（下内側） -->
+          <path d="M 114 96 C 126 98, 126 112, 114 116 Z"
+                fill="${selId==="f_troc" ? "#fdba74" : "#efe3cb"}" stroke="${hi("f_troc","#4a3b2a")}" stroke-width="${sw("f_troc")}" />
+          <!-- 転子間線（斜めの線） -->
+          <path d="M 90 68 L 112 104" fill="none" stroke="#9a8265" stroke-width="1.6" stroke-dasharray="3,2" />
+        </g>
+
+        <!-- 外側顆・内側顆・膝蓋面（前面下端） -->
+        <g class="tap-part" data-part="f_cond">
+          <path d="M 94 306 C 78 320, 76 348, 86 364 C 98 370, 110 364, 116 364 C 124 364, 134 372, 144 364 C 152 348, 146 320, 124 306 Z"
+                fill="${selId==="f_cond" ? "#fdba74" : "url(#femIvory)"}" stroke="${hi("f_cond","#4a3b2a")}" stroke-width="${sw("f_cond")}" />
+          <!-- 膝蓋面 -->
+          <path d="M 96 334 Q 114 344, 132 334 Q 134 358, 114 362 Q 94 358, 96 334 Z" fill="#f8fafc" opacity="0.6" stroke="#9a8265" stroke-width="1" />
+        </g>
+
+        <!-- 前面ラベル -->
+        <text x="36" y="56" text-anchor="middle" font-size="8" font-weight="900" fill="#b45309">大転子</text>
+        <line x1="54" y1="56" x2="78" y2="62" stroke="#b45309" stroke-width="1" />
+        <text x="36" y="88" text-anchor="middle" font-size="7.6" font-weight="800" fill="#475569">転子間線</text>
+        <line x1="58" y1="88" x2="96" y2="86" stroke="#64748b" stroke-width="0.9" />
+        <text x="166" y="96" text-anchor="middle" font-size="7.8" font-weight="900" fill="#b45309">小転子</text>
+        <line x1="146" y1="98" x2="124" y2="104" stroke="#b45309" stroke-width="1" />
+        <text x="44" y="210" text-anchor="middle" font-size="8" font-weight="800" fill="#334155">大腿骨体</text>
+        <line x1="68" y1="210" x2="94" y2="210" stroke="#64748b" stroke-width="0.9" />
+        <text x="38" y="344" text-anchor="middle" font-size="7.8" font-weight="900" fill="#9d174d">外側顆</text>
+        <line x1="56" y1="344" x2="80" y2="344" stroke="#9d174d" stroke-width="0.9" />
+
+        <!-- 区切り線 -->
+        <line x1="194" y1="24" x2="194" y2="376" stroke="#e2e8f0" stroke-width="1.2" stroke-dasharray="4,3" />
+
+        <!-- 右側：右大腿骨 後面観（左＝内側、右＝外側） -->
+        <text x="284" y="18" text-anchor="middle" font-size="9.5" font-weight="900" fill="#0f766e">後面観（右大腿骨）</text>
+
+        <!-- 大腿骨体（後面・粗線＆殿筋粗面あり） -->
+        <g class="tap-part" data-part="f_shaft">
+          <path d="M 272 104 L 298 104 L 290 308 L 264 308 Z"
+                fill="${selId==="f_shaft" ? "#fdba74" : "url(#femIvory)"}" stroke="${hi("f_shaft","#4a3b2a")}" stroke-width="${sw("f_shaft")}" />
+          <!-- 殿筋粗面＆粗線（縦の強い稜線） -->
+          <path d="M 290 116 L 282 152 L 280 264 M 280 264 L 268 304 M 280 264 L 290 304" fill="none" stroke="#8c6239" stroke-width="1.8" opacity="0.78" />
+        </g>
+
+        <!-- 大腿骨頭＋頸（後面・左上へ） -->
+        <g class="tap-part" data-part="f_head">
+          <path d="M 284 68 L 260 48 L 248 66 L 270 92 Z"
+                fill="${selId==="f_head" ? "#fdba74" : "url(#femIvory)"}" stroke="${hi("f_head","#4a3b2a")}" stroke-width="${sw("f_head")}" />
+          <circle cx="250" cy="48" r="19" fill="${selId==="f_head" ? "#fdba74" : "url(#femHeadG)"}" stroke="${hi("f_head","#4a3b2a")}" stroke-width="${sw("f_head")}" />
+        </g>
+
+        <!-- 大転子・転子窩・転子間稜・小転子（後面） -->
+        <g class="tap-part" data-part="f_troc">
+          <path d="M 304 52 C 294 44, 280 54, 280 74 L 280 106 L 300 106 C 308 90, 312 64, 304 52 Z"
+                fill="${selId==="f_troc" ? "#fdba74" : "url(#femIvory)"}" stroke="${hi("f_troc","#4a3b2a")}" stroke-width="${sw("f_troc")}" />
+          <!-- 転子窩（大転子内側の凹み） -->
+          <ellipse cx="284" cy="64" rx="5" ry="7" fill="#a88f6a" opacity="0.65" />
+          <!-- 小転子 -->
+          <path d="M 272 96 C 258 98, 258 114, 272 118 Z"
+                fill="${selId==="f_troc" ? "#fdba74" : "#efe3cb"}" stroke="${hi("f_troc","#4a3b2a")}" stroke-width="${sw("f_troc")}" />
+          <!-- 転子間稜（強い隆起） -->
+          <path d="M 298 64 Q 288 88, 270 106" fill="none" stroke="#6b4423" stroke-width="3" stroke-linecap="round" opacity="0.7" />
+        </g>
+
+        <!-- 後面下端：内側顆・外側顆・深い顆間窩 -->
+        <g class="tap-part" data-part="f_cond">
+          <path d="M 262 306 C 242 320, 238 352, 248 366 C 260 372, 268 362, 272 354 L 282 354 C 286 362, 294 372, 306 366 C 316 352, 310 320, 292 306 Z"
+                fill="${selId==="f_cond" ? "#fdba74" : "url(#femIvory)"}" stroke="${hi("f_cond","#4a3b2a")}" stroke-width="${sw("f_cond")}" />
+          <!-- 深い顆間窩 -->
+          <path d="M 268 354 C 268 332, 286 332, 286 354 Z" fill="#8c6239" opacity="0.55" stroke="#5c4b37" stroke-width="1.2" />
+        </g>
+
+        <!-- 後面ラベル -->
+        <text x="346" y="62" text-anchor="middle" font-size="7.8" font-weight="800" fill="#475569">転子窩</text>
+        <line x1="326" y1="62" x2="290" y2="64" stroke="#64748b" stroke-width="0.9" />
+        <text x="346" y="92" text-anchor="middle" font-size="7.8" font-weight="900" fill="#b45309">転子間稜</text>
+        <line x1="322" y1="92" x2="288" y2="88" stroke="#b45309" stroke-width="1" />
+        <text x="344" y="210" text-anchor="middle" font-size="8" font-weight="900" fill="#6b4423">粗線</text>
+        <line x1="328" y1="210" x2="284" y2="210" stroke="#6b4423" stroke-width="1" />
+        <text x="346" y="346" text-anchor="middle" font-size="8" font-weight="900" fill="#9d174d">顆間窩</text>
+        <line x1="324" y1="346" x2="284" y2="346" stroke="#9d174d" stroke-width="1" />
+      `;
+    }
+
+    function renderRegionView() {
+      document.getElementById("regHumBtn").classList.toggle("active", regMode === "hum");
+      document.getElementById("regCervBtn").classList.toggle("active", regMode === "cerv");
+      document.getElementById("regFemBtn").classList.toggle("active", regMode === "fem");
+
+      const cervRow = document.getElementById("cervSubRow");
+      cervRow.style.display = regMode === "cerv" ? "grid" : "none";
+      if (regMode === "cerv") {
+        document.getElementById("cervC1Btn").className = "mode-pill-btn" + (cervSub === "c1" ? " active-blue" : "");
+        document.getElementById("cervC2Btn").className = "mode-pill-btn" + (cervSub === "c2" ? " active-blue" : "");
+        document.getElementById("cervC7Btn").className = "mode-pill-btn" + (cervSub === "c7" ? " active-blue" : "");
+      }
+
+      const svg = document.getElementById("regionSvg");
+      if (regMode === "hum") {
+        svg.setAttribute("viewBox", "0 0 380 295");
+        svg.innerHTML = buildHumerusSvg(selectedRegPart, false, null, false);
+      } else if (regMode === "cerv") {
+        svg.setAttribute("viewBox", "0 0 380 265");
+        svg.innerHTML = buildCervicalSvg(cervSub, selectedRegPart);
+      } else {
+        svg.setAttribute("viewBox", "0 0 380 390");
+        svg.innerHTML = buildFemurSvg(selectedRegPart);
+      }
+
+      svg.querySelectorAll(".tap-part").forEach(el => {
+        el.onclick = () => { playSound("tap"); selectedRegPart = el.dataset.part; renderRegionView(); };
+      });
+
+      const d = REGION_DETAILS[selectedRegPart] || REGION_DETAILS.h_cap;
+      document.getElementById("regionDetailCard").innerHTML = `
+        <div class="detail-head"><span class="detail-title">${escapeHtml(d.name)}</span><span class="pill-tag">${escapeHtml(d.tag)}</span></div>
+        <div>${escapeHtml(d.desc)}</div>
+        <div style="color:var(--primary-dark); font-weight:800;">💡 ${escapeHtml(d.point)}</div>
+      `;
+    }
+
+    /* =========================================================================
+       10. サブ4：🎯 骨タップクイズ（2コース・各8問）
+       ========================================================================= */
+    function startVQuiz() {
+      playSound("tap"); lastSession = { tab:"vquiz", courseId:selectedVQuizCourse };
+      if (vqState.hintTimer) clearTimeout(vqState.hintTimer);
+      const src = selectedVQuizCourse === "A" ? VQUIZ_A : VQUIZ_B;
+      vqState = { courseId:selectedVQuizCourse, questions:shuffle(src), index:0, missCount:0, missedList:[], isLocked:false, hintTimer:null };
+      document.getElementById("vqMiss").textContent = "0";
+      document.getElementById("vqToast").classList.remove("show", "ok-toast");
+      showScreen("vQuizScreen"); renderVQuizQ(); startTimer("vqTimer");
+    }
+
+    function renderVQuizQ(fb = null) {
+      const q = vqState.questions[vqState.index];
+      document.getElementById("vqProgress").textContent = `${vqState.index + 1} / ${vqState.questions.length}`;
+      document.getElementById("vqPrompt").textContent = q.prompt;
+      const svg = document.getElementById("vqSvg");
+      if (q.svg === "long") { svg.setAttribute("viewBox","0 0 380 420"); svg.innerHTML = buildLongBoneSvg(q.age, null, true, fb); }
+      else if (q.svg === "hum") { svg.setAttribute("viewBox","0 0 380 295"); svg.innerHTML = buildHumerusSvg(null, true, fb, false); }
+      else if (q.svg === "hand") { svg.setAttribute("viewBox","0 0 380 400"); svg.innerHTML = buildHandSvg(null, true, fb, null); }
+      else { svg.setAttribute("viewBox","0 0 380 430"); svg.innerHTML = buildFootSvg(null, false, true, fb); }
+      svg.querySelectorAll(".tap-part").forEach(el => { el.onclick = () => onTapVQuiz(el.dataset.part); });
+    }
+
+    function onTapVQuiz(partId) {
+      if (vqState.isLocked) return;
+      vqState.isLocked = true;
+      const q = vqState.questions[vqState.index];
+      const isOk = partId === q.target;
+      if (isOk) {
+        playSound("ok"); renderVQuizQ({ target:q.target, wrong:null });
+        showToast("vqToast", `⭕ 正解！ ${q.hint}`, vqState, true);
+      } else {
+        playSound("ng"); vqState.missCount++; document.getElementById("vqMiss").textContent = String(vqState.missCount);
+        vqState.missedList.push(q); renderVQuizQ({ target:q.target, wrong:partId });
+        showToast("vqToast", `❌ 不正解… ${q.hint}`, vqState, false);
+      }
+      setTimeout(() => {
+        vqState.index++;
+        if (vqState.index >= vqState.questions.length) {
+          stopTimer(); elapsedSec = (performance.now() - startTime) / 1000; playSound("clear");
+          const rank = calcRank(vqState.missCount);
+          const isNew = saveRecord(`vquiz_${vqState.courseId}`, elapsedSec, rank);
+          const rate = Math.round(((vqState.questions.length - vqState.missedList.length) / vqState.questions.length) * 100);
+          renderCommonResult({
+            rank, timeSec:elapsedSec, misses:vqState.missCount, isNewRecord:isNew,
+            thirdLabel:"正答率", thirdValue:`${rate}%`,
+            reviewTitle: vqState.missedList.length ? "今回ミスした骨タップ問題" : "今回の結果",
+            reviewHtml: vqState.missedList.length
+              ? vqState.missedList.map(m => `<div class="review-item"><div class="review-name">${escapeHtml(m.prompt)}</div><div style="color:var(--muted);">💡 ${escapeHtml(m.hint)}</div></div>`).join("")
+              : `<div class="perfect-box">🎉 全8問パーフェクト！骨の位置と構造が完璧です！</div>`
+          });
+        } else { vqState.isLocked = false; renderVQuizQ(); }
+      }, isOk ? 700 : 1250);
+    }
+
+    /* =========================================================================
+       11. タブ②：⚡ マッチング ＆ タブ③：🎯 仕分け
+       ========================================================================= */
+    function startMatchGame(isWeak = false) {
+      playSound("tap"); lastSession = { tab:"match", courseId:selectedMatchCourse, isWeak };
+      let pool = [];
+      if (isWeak) { const st = loadStorage(); pool = MATCH_ITEMS.filter(x => st.weakMatchIds.includes(x.id)); if (!pool.length) { renderStartScreen(); return; } }
+      else if (selectedMatchCourse === "mix") pool = shuffle(MATCH_ITEMS).slice(0, 10);
+      else pool = MATCH_ITEMS.filter(x => x.course === selectedMatchCourse);
+
+      const shuffled = shuffle(pool);
+      const batches = [];
+      for (let i = 0; i < shuffled.length; i += 4) batches.push(shuffled.slice(i, i + 4));
+      if (matchState.hintTimer) clearTimeout(matchState.hintTimer);
+      matchState = { courseId:selectedMatchCourse, isWeakMode:isWeak, playedList:pool, batches, batchIndex:0, currentBatch:[], selectedLeft:null, selectedRight:null, matchedInBatch:0, clearedTotal:0, missCount:0, combo:0, maxCombo:0, missedSet:new Set(), hintTimer:null };
+      document.getElementById("matchCombo").textContent = "0";
+      document.getElementById("matchHintToast").classList.remove("show");
+      showScreen("matchPlayScreen"); startTimer("matchTimer"); loadMatchBatch(0);
+    }
+
+    function loadMatchBatch(idx) {
+      matchState.batchIndex = idx; matchState.currentBatch = matchState.batches[idx];
+      matchState.matchedInBatch = 0; matchState.selectedLeft = null; matchState.selectedRight = null;
+      document.getElementById("matchRemaining").textContent = String(matchState.playedList.length - matchState.clearedTotal);
+      const lCol = document.getElementById("matchLeftCol"), rCol = document.getElementById("matchRightCol");
+      lCol.innerHTML = ""; rCol.innerHTML = "";
+      shuffle(matchState.currentBatch).forEach(it => {
+        const c = document.createElement("div"); c.className = "match-card"; c.textContent = it.left;
+        c.onclick = () => selectMatchCard("left", c, it); lCol.appendChild(c);
+      });
+      shuffle(matchState.currentBatch).forEach(it => {
+        const c = document.createElement("div"); c.className = "match-card answer-card"; c.textContent = it.right;
+        c.onclick = () => selectMatchCard("right", c, it); rCol.appendChild(c);
+      });
+    }
+
+    function selectMatchCard(side, el, item) {
+      if (el.classList.contains("correct")) return;
+      playSound("tap");
+      if (side === "left") { if (matchState.selectedLeft) matchState.selectedLeft.el.classList.remove("selected"); matchState.selectedLeft = { el, item }; el.classList.add("selected"); }
+      else { if (matchState.selectedRight) matchState.selectedRight.el.classList.remove("selected"); matchState.selectedRight = { el, item }; el.classList.add("selected"); }
+      if (matchState.selectedLeft && matchState.selectedRight) {
+        const l = matchState.selectedLeft, r = matchState.selectedRight;
+        matchState.selectedLeft = null; matchState.selectedRight = null;
+        if (l.item.id === r.item.id) {
+          playSound("ok"); l.el.classList.remove("selected"); r.el.classList.remove("selected"); l.el.classList.add("correct"); r.el.classList.add("correct");
+          matchState.combo++; if (matchState.combo > matchState.maxCombo) matchState.maxCombo = matchState.combo;
+          document.getElementById("matchCombo").textContent = String(matchState.combo);
+          if (matchState.isWeakMode && !matchState.missedSet.has(l.item.id)) removeWeak("weakMatchIds", l.item.id);
+          matchState.matchedInBatch++; matchState.clearedTotal++;
+          document.getElementById("matchRemaining").textContent = String(matchState.playedList.length - matchState.clearedTotal);
+          if (matchState.matchedInBatch === matchState.currentBatch.length) {
+            setTimeout(() => { if (matchState.batchIndex + 1 < matchState.batches.length) loadMatchBatch(matchState.batchIndex + 1); else finishMatchGame(); }, 280);
+          }
+        } else {
+          playSound("ng"); matchState.missCount++; matchState.combo = 0; document.getElementById("matchCombo").textContent = "0";
+          matchState.missedSet.add(l.item.id); addWeak("weakMatchIds", l.item.id);
+          l.el.classList.remove("selected"); r.el.classList.remove("selected"); l.el.classList.add("wrong"); r.el.classList.add("wrong");
+          setTimeout(() => { l.el.classList.remove("wrong"); r.el.classList.remove("wrong"); }, 360);
+          showToast("matchHintToast", `💡 ${l.item.left}：${l.item.hint}`, matchState, false);
+        }
+      }
+    }
+
+    function finishMatchGame() {
+      stopTimer(); elapsedSec = (performance.now() - startTime) / 1000; playSound("clear");
+      const rank = calcRank(matchState.missCount);
+      const isNew = !matchState.isWeakMode ? saveRecord(`match_${matchState.courseId}`, elapsedSec, rank) : false;
+      const missed = matchState.playedList.filter(it => matchState.missedSet.has(it.id));
+      renderCommonResult({
+        rank, timeSec:elapsedSec, misses:matchState.missCount, isNewRecord:isNew,
+        thirdLabel:"最大連続", thirdValue:`${matchState.maxCombo}回`,
+        reviewTitle: missed.length ? "今回ミスした項目（弱点リストに登録済み）" : "今回の結果",
+        reviewHtml: missed.length
+          ? missed.map(it => `<div class="review-item"><div class="review-name">${escapeHtml(it.left)}</div><div><strong>正解：</strong>${escapeHtml(it.right)}</div><div style="color:var(--muted);">💡 ${escapeHtml(it.hint)}</div></div>`).join("")
+          : `<div class="perfect-box">🎉 ミスなしパーフェクト！</div>`
+      });
+    }
+
+    function startSortGame(isWeak = false) {
+      playSound("tap"); lastSession = { tab:"sort", courseId:selectedSortCourse, isWeak };
+      const isCls = selectedSortCourse === "class";
+      const src = isCls ? SORT_CLASS : SORT_TRICK;
+      const field = isCls ? "weakSortClassIds" : "weakSortTrickIds";
+      let pool = [...src];
+      if (isWeak) { const st = loadStorage(); pool = src.filter(q => st[field].includes(q.id)); if (!pool.length) { renderStartScreen(); return; } }
+      if (sortState.hintTimer) clearTimeout(sortState.hintTimer);
+      sortState = { courseId:selectedSortCourse, isWeakMode:isWeak, weakField:field, questions:shuffle(pool), index:0, missCount:0, missedList:[], isLocked:false, hintTimer:null };
+      document.getElementById("sortMiss").textContent = "0";
+      document.getElementById("sortHintToast").classList.remove("show", "ok-toast");
+
+      const wrap = document.getElementById("sortChoiceWrap");
+      document.getElementById("sortKeyGuide").style.display = isCls ? "none" : "block";
+      if (isCls) {
+        wrap.className = "choice-row-3";
+        wrap.innerHTML = `
+          <button class="choice-btn btn-c1" type="button" data-ans="1"><span class="choice-main">長管骨</span><span class="choice-sub">髄腔あり</span></button>
+          <button class="choice-btn btn-c2" type="button" data-ans="2"><span class="choice-main">扁平骨</span><span class="choice-sub">板状・保護</span></button>
+          <button class="choice-btn btn-c3" type="button" data-ans="3"><span class="choice-main">短・種子・不規則</span><span class="choice-sub">手足根/膝蓋等</span></button>`;
+      } else {
+        wrap.className = "choice-row-2";
+        wrap.innerHTML = `
+          <button class="choice-btn btn-true"  type="button" data-ans="true"><span class="choice-main">⭕ 正しい</span><span class="choice-sub">← キー</span></button>
+          <button class="choice-btn btn-false" type="button" data-ans="false"><span class="choice-main">❌ 誤り</span><span class="choice-sub">→ キー</span></button>`;
+      }
+      wrap.querySelectorAll("button").forEach(b => { b.onclick = () => handleSortAnswer(b.dataset.ans); });
+      showScreen("sortPlayScreen"); renderSortQ(); startTimer("sortTimer");
+    }
+
+    function renderSortQ() {
+      const q = sortState.questions[sortState.index];
+      document.getElementById("sortProgress").textContent = `${sortState.index + 1} / ${sortState.questions.length}`;
+      document.getElementById("sortProgressBar").style.width = `${Math.round((sortState.index / sortState.questions.length) * 100)}%`;
+      document.getElementById("sortCatPill").textContent = q.cat;
+      document.getElementById("sortPromptText").textContent = q.text;
+      document.getElementById("sortPromptCard").classList.remove("flash-ok", "flash-ng");
+    }
+
+    function handleSortAnswer(val) {
+      if (sortState.isLocked) return;
+      sortState.isLocked = true;
+      const q = sortState.questions[sortState.index];
+      const expected = String(q.answer);
+      const card = document.getElementById("sortPromptCard");
+      if (val === expected) {
+        playSound("ok"); card.classList.add("flash-ok");
+        if (sortState.isWeakMode) removeWeak(sortState.weakField, q.id);
+        showToast("sortHintToast", `⭕ 正解！ ${q.hint}`, sortState, true);
+        setTimeout(advanceSortQ, 380);
+      } else {
+        playSound("ng"); card.classList.add("flash-ng");
+        sortState.missCount++; document.getElementById("sortMiss").textContent = String(sortState.missCount);
+        sortState.missedList.push(q); addWeak(sortState.weakField, q.id);
+        const mapCls = { "1":"長管骨", "2":"扁平骨", "3":"短・種子・不規則骨" };
+        const ansTxt = sortState.courseId === "class" ? mapCls[expected] : (q.answer ? "⭕ 正しい" : "❌ 誤り");
+        showToast("sortHintToast", `❌ 正解は【${ansTxt}】！ ${q.hint}`, sortState, false);
+        setTimeout(advanceSortQ, 680);
+      }
+    }
+
+    function advanceSortQ() {
+      sortState.index++;
+      if (sortState.index >= sortState.questions.length) {
+        document.getElementById("sortProgressBar").style.width = "100%";
+        stopTimer(); elapsedSec = (performance.now() - startTime) / 1000; playSound("clear");
+        const rank = calcRank(sortState.missCount);
+        const isNew = !sortState.isWeakMode ? saveRecord(`sort_${sortState.courseId}`, elapsedSec, rank) : false;
+        const rate = Math.round(((sortState.questions.length - sortState.missedList.length) / sortState.questions.length) * 100);
+        renderCommonResult({
+          rank, timeSec:elapsedSec, misses:sortState.missCount, isNewRecord:isNew,
+          thirdLabel:"正答率", thirdValue:`${rate}%`,
+          reviewTitle: sortState.missedList.length ? "今回ミスした項目（弱点リストに登録済み）" : "今回の結果",
+          reviewHtml: sortState.missedList.length
+            ? sortState.missedList.map(q => `<div class="review-item"><div class="review-name">${escapeHtml(q.text)}</div><div style="color:var(--muted);">💡 ${escapeHtml(q.hint)}</div></div>`).join("")
+            : `<div class="perfect-box">🎉 ミスなしパーフェクト！</div>`
+        });
+      } else { renderSortQ(); sortState.isLocked = false; }
+    }
+
+    /* =========================================================================
+       12. トップ画面・まとめ図鑑・共通リザルト
+       ========================================================================= */
+    function renderCourseButtons(elId, courses, selId, prefix, onSel) {
+      const st = loadStorage(), el = document.getElementById(elId); el.innerHTML = "";
+      courses.forEach(c => {
+        const rec = st.records[`${prefix}_${c.id}`];
+        const btn = document.createElement("button"); btn.type = "button";
+        btn.className = "select-btn" + (selId === c.id ? " selected" : "");
+        btn.innerHTML = `<div class="select-btn-left"><span>${escapeHtml(c.label)}</span><span class="sub">${escapeHtml(c.sub)}</span></div>
+          <span class="record-pill ${rec ? "has-record" : ""}">${rec ? `<span class="mini-rank rank-${rec.bestRank}">${rec.bestRank}</span><span>${rec.bestTime.toFixed(1)}秒</span>` : "未挑戦"}</span>`;
+        btn.onclick = () => { playSound("tap"); onSel(c.id); renderStartScreen(); };
+        el.appendChild(btn);
+      });
+    }
+
+    function renderStartScreen() {
+      KokushiModule.updateEntryBadge();
+      ["visual","match","sort","summary"].forEach(t => {
+        const cap = t.charAt(0).toUpperCase() + t.slice(1);
+        document.getElementById(`tab${cap}Btn`).classList.toggle("active", activeTab === t);
+        document.getElementById(`panel${cap}`).classList.toggle("active", activeTab === t);
+      });
+
+      const st = loadStorage();
+      document.getElementById("subLongBtn").classList.toggle("active", visualSub === "long");
+      document.getElementById("subAdjBtn").classList.toggle("active", visualSub === "adj");
+      document.getElementById("subRegBtn").classList.toggle("active", visualSub === "reg");
+      document.getElementById("subQuizBtn").classList.toggle("active", visualSub === "quiz");
+
+      document.getElementById("longBoneView").style.display   = visualSub === "long" ? "flex" : "none";
+      document.getElementById("adjMapView").style.display     = visualSub === "adj"  ? "flex" : "none";
+      document.getElementById("regionView").style.display     = visualSub === "reg"  ? "flex" : "none";
+      document.getElementById("vQuizIntroView").style.display = visualSub === "quiz" ? "flex" : "none";
+
+      if (activeTab === "visual") {
+        if (visualSub === "long") renderLongBoneView();
+        else if (visualSub === "adj") renderAdjMapView();
+        else if (visualSub === "reg") renderRegionView();
+        else {
+          renderCourseButtons("vQuizCourseList", VQUIZ_COURSES, selectedVQuizCourse, "vquiz", id => { selectedVQuizCourse = id; });
+          const r = st.records[`vquiz_${selectedVQuizCourse}`];
+          document.getElementById("vQuizBestText").textContent = r ? `最高記録：ランク ${r.bestRank} ／ ${r.bestTime.toFixed(1)}秒` : "まだクリア記録がありません";
+        }
+      }
+
+      renderCourseButtons("matchCourseList", MATCH_COURSES, selectedMatchCourse, "match", id => { selectedMatchCourse = id; });
+      const wm = st.weakMatchIds.filter(id => MATCH_ITEMS.some(x => x.id === id));
+      document.getElementById("weakMatchBtn").style.display = wm.length ? "block" : "none";
+      document.getElementById("weakMatchCount").textContent = String(wm.length);
+      const mr = st.records[`match_${selectedMatchCourse}`];
+      document.getElementById("matchBestText").textContent = mr ? `最高記録：ランク ${mr.bestRank} ／ ${mr.bestTime.toFixed(1)}秒` : "まだクリア記録がありません";
+
+      renderCourseButtons("sortCourseList", SORT_COURSES, selectedSortCourse, "sort", id => { selectedSortCourse = id; });
+      const sField = selectedSortCourse === "class" ? "weakSortClassIds" : "weakSortTrickIds";
+      const ws = st[sField] || [];
+      document.getElementById("weakSortBtn").style.display = ws.length ? "block" : "none";
+      document.getElementById("weakSortCount").textContent = String(ws.length);
+      const sr = st.records[`sort_${selectedSortCourse}`];
+      document.getElementById("sortBestText").textContent = sr ? `最高記録：ランク ${sr.bestRank} ／ ${sr.bestTime.toFixed(1)}秒` : "まだクリア記録がありません";
+
+      if (activeTab === "summary") { renderSummaryFilters(); renderCheatList(); renderSummaryTopics(); }
+    }
+
+    function renderSummaryFilters() {
+      const cats = ["すべて", "構造＆骨代謝", "手根骨＆足根骨", "骨の種類＆部位別"];
+      const el = document.getElementById("summaryFilters"); el.innerHTML = "";
+      cats.forEach(c => {
+        const b = document.createElement("button"); b.type = "button";
+        b.className = "filter-chip" + (summaryFilter === c ? " active" : ""); b.textContent = c;
+        b.onclick = () => { playSound("tap"); summaryFilter = c; renderSummaryFilters(); renderCheatList(); };
+        el.appendChild(b);
+      });
+    }
+
+    function renderCheatList() {
+      const kw = (document.getElementById("summarySearch").value || "").trim().toLowerCase();
+      const list = MATCH_ITEMS.filter(it => (summaryFilter === "すべて" || it.cat === summaryFilter) && (!kw || `${it.left} ${it.right} ${it.hint}`.toLowerCase().includes(kw)));
+      document.getElementById("summaryCountText").textContent = `${list.length}項目`;
+      document.getElementById("cheatList").innerHTML = list.length
+        ? list.map(it => `<div class="cheat-item"><div class="cheat-head"><span class="cheat-name">${escapeHtml(it.left)}</span><span class="cat-tag">${escapeHtml(it.cat)}</span></div><div>${escapeHtml(it.right)}</div><div style="color:var(--muted); font-size:0.73rem;">💡 ${escapeHtml(it.hint)}</div></div>`).join("")
+        : `<div style="text-align:center; padding:14px; color:var(--muted); font-size:0.8rem;">該当項目なし</div>`;
+    }
+
+    function renderSummaryTopics() {
+      const wrap = document.getElementById("summaryGroupTopics");
+      if (wrap.dataset.done === "1") return;
+      wrap.dataset.done = "1";
+      wrap.innerHTML = GROUP_TOPICS.map((t, i) => `<div class="group-card"><div class="group-q">お題${i+1}：${escapeHtml(t.q)}</div><button class="toggle-answer-btn" type="button" data-i="${i}">解答を見る</button><div id="gAns${i}" class="group-ans">${t.a}</div></div>`).join("");
+      wrap.querySelectorAll(".toggle-answer-btn").forEach(b => { b.onclick = () => { playSound("tap"); document.getElementById(`gAns${b.dataset.i}`).classList.toggle("open"); }; });
+    }
+
+    function showToast(id, text, st, isOk) {
+      const el = document.getElementById(id); el.textContent = text;
+      el.className = `hint-toast show${isOk ? " ok-toast" : ""}`;
+      if (st.hintTimer) clearTimeout(st.hintTimer);
+      st.hintTimer = setTimeout(() => el.classList.remove("show"), 3400);
+    }
+
+    function renderCommonResult({ rank, timeSec, misses, isNewRecord, thirdLabel, thirdValue, reviewTitle, reviewHtml }) {
+      document.getElementById("newRecordBadge").style.display = isNewRecord ? "inline-block" : "none";
+      const rEl = document.getElementById("rankBadge"); rEl.textContent = rank; rEl.className = `rank-badge ${rank}`;
+      document.getElementById("resultSub").textContent = rank === "S" ? "パーフェクト！骨学の基礎が完璧です！" : (rank === "A" ? "素晴らしい！あと少しでSランク！" : "解説を見直してリベンジしよう！");
+      document.getElementById("finalTime").textContent = `${timeSec.toFixed(1)}秒`;
+      document.getElementById("finalMiss").textContent = `${misses}回`;
+      document.getElementById("finalThirdLabel").textContent = thirdLabel;
+      document.getElementById("finalThirdValue").textContent = thirdValue;
+      document.getElementById("reviewSectionTitle").textContent = reviewTitle;
+      document.getElementById("reviewList").innerHTML = reviewHtml;
+      showScreen("resultScreen");
+    }
+
+    /* =========================================================================
+       13. 国家試験 過去問モジュール（全25問・リアル図問題2問＆複数正解対応）
+       ========================================================================= */
+    const KokushiModule = (() => {
+      let qs = [], idx = 0, sel = new Set(), answered = false, okCnt = 0, missed = [];
+
+      function showView(id) { document.querySelectorAll(".kokushi-view").forEach(v => v.classList.remove("active")); document.getElementById(id).classList.add("active"); document.getElementById("kokushiOverlay").scrollTop = 0; }
+      function loadRec() {
+        try {
+          const r = JSON.parse(localStorage.getItem(KOKUSHI_KEY) || "{}");
+          const valid = new Set(KOKUSHI_DATA.map(q => q.id));
+          return { cleared:[...new Set((r.cleared||[]).filter(i=>valid.has(i)))], weak:[...new Set((r.weak||[]).filter(i=>valid.has(i)))] };
+        } catch (e) { return { cleared:[], weak:[] }; }
+      }
+      function saveRec(r) { try { localStorage.setItem(KOKUSHI_KEY, JSON.stringify({ cleared:[...new Set(r.cleared)], weak:[...new Set(r.weak)] })); } catch (e) {} }
+
+      function updateEntryBadge() {
+        const r = loadRec(), tot = KOKUSHI_DATA.length, pct = Math.round((r.cleared.length / tot) * 100);
+        document.getElementById("kokushiEntryBadge").textContent = `クリア済 ${r.cleared.length} / ${tot}問`;
+        document.getElementById("kokushiEntryMiniBar").style.width = `${pct}%`;
+      }
+
+      function openStart() {
+        stopTimer(); playSound("tap");
+        const r = loadRec(), tot = KOKUSHI_DATA.length, pct = Math.round((r.cleared.length / tot) * 100);
+        document.getElementById("kokushiStartProgressText").textContent = `クリア済 ${r.cleared.length} / ${tot}問`;
+        document.getElementById("kokushiStartProgressPct").textContent = `${pct}%`;
+        document.getElementById("kokushiStartProgressBar").style.width = `${pct}%`;
+        document.getElementById("kWeakCount").textContent = String(r.weak.length);
+        document.getElementById("kBtnWeak").disabled = r.weak.length === 0;
+        document.getElementById("kokushiOverlay").classList.add("open");
+        showView("kokushiStartView");
+      }
+
+      function closeOverlay() { playSound("tap"); document.getElementById("kokushiOverlay").classList.remove("open"); renderStartScreen(); }
+
+      function startSession(course) {
+        playSound("tap"); const r = loadRec();
+        if (course === "weak") qs = shuffle(KOKUSHI_DATA.filter(q => r.weak.includes(q.id)));
+        else if (course === "sessionMissed") qs = shuffle([...missed]);
+        else if (course === "struct") qs = shuffle(KOKUSHI_DATA.filter(q => q.cat === "struct"));
+        else if (course === "carpal") qs = shuffle(KOKUSHI_DATA.filter(q => q.cat === "carpal"));
+        else if (course === "region") qs = shuffle(KOKUSHI_DATA.filter(q => q.cat === "region"));
+        else qs = shuffle(KOKUSHI_DATA);
+        if (!qs.length) { openStart(); return; }
+        idx = 0; okCnt = 0; missed = [];
+        showView("kokushiPlayView"); renderQ();
+      }
+
+      function renderQ() {
+        const q = qs[idx], req = q.answers.length;
+        sel = new Set(); answered = false;
+        document.getElementById("kMetaBadge").textContent = q.meta;
+        const tb = document.getElementById("kTypeBadge");
+        tb.className = `kokushi-type-badge ${req > 1 ? "multi" : "single"}`;
+        tb.textContent = req > 1 ? `${req}つ選べ` : "1つ選べ";
+        document.getElementById("kPlayProgress").textContent = `${idx + 1} / ${qs.length}`;
+        document.getElementById("kQuestionText").textContent = q.question;
+
+        const figBox = document.getElementById("kFigBox");
+        if (q.fig === "humerus") {
+          figBox.style.display = "block";
+          figBox.innerHTML = `<svg viewBox="0 0 380 295" xmlns="http://www.w3.org/2000/svg">${buildHumerusSvg(null, false, null, true)}</svg>`;
+        } else if (q.fig === "carpal") {
+          figBox.style.display = "block";
+          figBox.innerHTML = `<svg viewBox="0 0 380 400" xmlns="http://www.w3.org/2000/svg">${buildHandSvg(null, false, null, "trapezoid")}</svg>`;
+        } else {
+          figBox.style.display = "none"; figBox.innerHTML = "";
+        }
+
+        document.getElementById("kExplainCard").className = "kokushi-explain-card";
+        const sb = document.getElementById("kSubmitBtn"); sb.style.display = "block"; sb.disabled = true;
+        sb.textContent = req > 1 ? `${req}つ選んで解答を決定` : "解答を決定";
+        renderChoices();
+      }
+
+      function renderChoices() {
+        const q = qs[idx], list = document.getElementById("kChoicesList"); list.innerHTML = "";
+        const validSet = new Set(q.anyCorrect ? q.anyCorrect : q.answers);
+        q.choices.forEach((txt, i) => {
+          const n = i + 1, btn = document.createElement("button"); btn.type = "button"; btn.className = "kokushi-choice-btn";
+          if (!answered) { if (sel.has(n)) btn.classList.add("selected"); }
+          else {
+            btn.disabled = true;
+            if (validSet.has(n)) btn.classList.add("is-correct");
+            else if (sel.has(n)) btn.classList.add("is-wrong");
+          }
+          btn.innerHTML = `<span class="kokushi-choice-num">${n}</span><span>${escapeHtml(txt)}</span>`;
+          btn.onclick = () => {
+            if (answered) return;
+            playSound("tap");
+            const req = q.answers.length;
+            if (req === 1) { sel.clear(); sel.add(n); }
+            else { if (sel.has(n)) sel.delete(n); else if (sel.size < req) sel.add(n); }
+            document.getElementById("kSubmitBtn").disabled = sel.size !== req;
+            renderChoices();
+          };
+          list.appendChild(btn);
+        });
+      }
+
+      function judge() {
+        if (answered) return;
+        answered = true;
+        const q = qs[idx], sortedSel = [...sel].sort((a,b) => a - b);
+        let isOk = false;
+        if (q.anyCorrect) isOk = sortedSel.length === 1 && q.anyCorrect.includes(sortedSel[0]);
+        else {
+          const sortedAns = [...q.answers].sort((a,b) => a - b);
+          isOk = sortedSel.length === sortedAns.length && sortedSel.every((v,i) => v === sortedAns[i]);
+        }
+
+        const r = loadRec();
+        if (isOk) { playSound("ok"); okCnt++; if (!r.cleared.includes(q.id)) r.cleared.push(q.id); r.weak = r.weak.filter(i => i !== q.id); }
+        else { playSound("ng"); missed.push(q); if (!r.weak.includes(q.id)) r.weak.push(q.id); }
+        saveRec(r); updateEntryBadge();
+        document.getElementById("kSubmitBtn").style.display = "none";
+        renderChoices();
+
+        const ec = document.getElementById("kExplainCard"); ec.className = `kokushi-explain-card open ${isOk ? "ok" : "ng"}`;
+        const jt = document.getElementById("kJudgeTitle"); jt.className = `kokushi-judge-title ${isOk ? "ok" : "ng"}`;
+        const ansDisp = q.anyCorrect ? q.anyCorrect.join(" または ") : q.answers.join("・");
+        jt.innerHTML = `<span>${isOk ? "⭕ 正解！" : "❌ 不正解…"}</span><span style="font-size:0.82rem;">正解：${ansDisp}</span>`;
+
+        const mn = document.getElementById("kMultiNote");
+        if (q.multiNote) { mn.textContent = q.multiNote; mn.style.display = "block"; } else mn.style.display = "none";
+        document.getElementById("kPointBox").innerHTML = `<strong>💡 要点解説：</strong>${escapeHtml(q.point)}`;
+        document.getElementById("kNextBtn").textContent = (idx + 1 < qs.length) ? "次の問題へ ▶" : "結果を見る ▶";
+      }
+
+      function next() {
+        playSound("tap"); idx++;
+        if (idx < qs.length) { renderQ(); document.getElementById("kokushiOverlay").scrollTop = 0; }
+        else {
+          playSound("clear");
+          const rate = Math.round((okCnt / qs.length) * 100), rank = rate === 100 ? "S" : (rate >= 80 ? "A" : "B");
+          const r = loadRec(), rb = document.getElementById("kRankBadge"); rb.textContent = rank; rb.className = `rank-badge ${rank}`;
+          document.getElementById("kResultSub").textContent = rank === "S" ? "全問正解パーフェクト！" : (rank === "A" ? "素晴らしい高得点！" : "解説を見直して弱点復習しよう！");
+          document.getElementById("kFinalScore").textContent = `${okCnt} / ${qs.length}問`;
+          document.getElementById("kFinalRate").textContent = `${rate}%`;
+          document.getElementById("kFinalCleared").textContent = `${r.cleared.length} / ${KOKUSHI_DATA.length}問`;
+          document.getElementById("kMissTitle").textContent = missed.length ? `今回間違えた問題（${missed.length}問）` : "今回の結果";
+          document.getElementById("kMissList").innerHTML = missed.length
+            ? missed.map(q => `<div class="review-item"><div style="font-size:0.72rem; font-weight:800; color:#b45309;">${escapeHtml(q.meta)}</div><div style="font-weight:800;">${escapeHtml(q.question)}</div><div style="color:var(--muted);">💡 ${escapeHtml(q.point)}</div></div>`).join("")
+            : `<div class="perfect-box">🎉 全問正解パーフェクト！</div>`;
+          const wb = document.getElementById("kResultWeakBtn");
+          wb.style.display = missed.length ? "block" : "none";
+          document.getElementById("kResultWeakCount").textContent = String(missed.length);
+          showView("kokushiResultView");
+        }
+      }
+
+      function init() {
+        document.getElementById("kokushiEntryBtn").onclick = openStart;
+        document.getElementById("kokushiCloseBtn").onclick = closeOverlay;
+        document.getElementById("kResultBackBtn").onclick = closeOverlay;
+        document.getElementById("kBtnAll").onclick = () => startSession("all");
+        document.getElementById("kBtnStruct").onclick = () => startSession("struct");
+        document.getElementById("kBtnCarpal").onclick = () => startSession("carpal");
+        document.getElementById("kBtnRegion").onclick = () => startSession("region");
+        document.getElementById("kBtnWeak").onclick = () => startSession("weak");
+        document.getElementById("kSubmitBtn").onclick = judge;
+        document.getElementById("kNextBtn").onclick = next;
+        document.getElementById("kQuitBtn").onclick = openStart;
+        document.getElementById("kResultWeakBtn").onclick = () => startSession("sessionMissed");
+        document.getElementById("kToTopBtn").onclick = openStart;
+      }
+      return { init, updateEntryBadge };
+    })();
+
+    /* =========================================================================
+       14. イベントリスナー登録・初期化
+       ========================================================================= */
+    document.getElementById("soundToggle").onclick = (e) => { soundOn = !soundOn; e.target.textContent = soundOn ? "🔊 音 ON" : "🔇 音 OFF"; if (soundOn) playSound("tap"); };
+
+    document.getElementById("tabVisualBtn").onclick  = () => { playSound("tap"); activeTab = "visual";  renderStartScreen(); };
+    document.getElementById("tabMatchBtn").onclick   = () => { playSound("tap"); activeTab = "match";   renderStartScreen(); };
+    document.getElementById("tabSortBtn").onclick    = () => { playSound("tap"); activeTab = "sort";    renderStartScreen(); };
+    document.getElementById("tabSummaryBtn").onclick = () => { playSound("tap"); activeTab = "summary"; renderStartScreen(); };
+
+    document.getElementById("subLongBtn").onclick = () => { playSound("tap"); visualSub = "long"; renderStartScreen(); };
+    document.getElementById("subAdjBtn").onclick  = () => { playSound("tap"); visualSub = "adj";  renderStartScreen(); };
+    document.getElementById("subRegBtn").onclick  = () => { playSound("tap"); visualSub = "reg";  renderStartScreen(); };
+    document.getElementById("subQuizBtn").onclick = () => { playSound("tap"); visualSub = "quiz"; renderStartScreen(); };
+
+    document.getElementById("ageChildBtn").onclick = () => { playSound("tap"); boneAge = "child"; renderLongBoneView(); };
+    document.getElementById("ageAdultBtn").onclick = () => { playSound("tap"); boneAge = "adult"; renderLongBoneView(); };
+    document.querySelectorAll(".meta-btn").forEach(b => {
+      b.onclick = () => { playSound("tap"); selectedMeta = b.dataset.meta; renderLongBoneView(); };
+    });
+
+    document.getElementById("adjHandBtn").onclick = () => { playSound("tap"); adjMode = "hand"; renderAdjMapView(); };
+    document.getElementById("adjFootBtn").onclick = () => { playSound("tap"); adjMode = "foot"; renderAdjMapView(); };
+    document.getElementById("footLineToggle").onclick = () => { playSound("tap"); showFootLines = !showFootLines; renderAdjMapView(); };
+
+    document.getElementById("regHumBtn").onclick  = () => { playSound("tap"); regMode = "hum";  selectedRegPart = "h_cap"; renderRegionView(); };
+    document.getElementById("regCervBtn").onclick = () => { playSound("tap"); regMode = "cerv"; selectedRegPart = cervSub; renderRegionView(); };
+    document.getElementById("regFemBtn").onclick  = () => { playSound("tap"); regMode = "fem";  selectedRegPart = "f_head";renderRegionView(); };
+
+    document.getElementById("cervC1Btn").onclick = () => { playSound("tap"); cervSub = "c1"; selectedRegPart = "c1"; renderRegionView(); };
+    document.getElementById("cervC2Btn").onclick = () => { playSound("tap"); cervSub = "c2"; selectedRegPart = "c2"; renderRegionView(); };
+    document.getElementById("cervC7Btn").onclick = () => { playSound("tap"); cervSub = "c7"; selectedRegPart = "c7"; renderRegionView(); };
+    document.getElementById("startSortBtn").onclick  = () => startSortGame(false);
+    document.getElementById("weakSortBtn").onclick   = () => startSortGame(true);
+
+    document.addEventListener("keydown", (e) => {
+      if (!document.getElementById("sortPlayScreen").classList.contains("active")) return;
+      if (document.getElementById("kokushiOverlay").classList.contains("open")) return;
+      if (sortState.courseId === "trick") {
+        if (e.key === "ArrowLeft") { e.preventDefault(); handleSortAnswer("true"); }
+        else if (e.key === "ArrowRight") { e.preventDefault(); handleSortAnswer("false"); }
+      }
+    });
+
+    document.getElementById("summarySearch").addEventListener("input", renderCheatList);
+
+    const backHome = () => { stopTimer(); playSound("tap"); renderStartScreen(); showScreen("startScreen"); };
+    document.getElementById("quitVqBtn").onclick = backHome;
+    document.getElementById("quitMatchBtn").onclick = backHome;
+    document.getElementById("quitSortBtn").onclick = backHome;
+    document.getElementById("backHomeBtn").onclick = backHome;
+
+    document.getElementById("retryBtn").onclick = () => {
+      if (!lastSession) { backHome(); return; }
+      if (lastSession.tab === "vquiz") { selectedVQuizCourse = lastSession.courseId; startVQuiz(); }
+      else if (lastSession.tab === "match") { selectedMatchCourse = lastSession.courseId; startMatchGame(lastSession.isWeak); }
+      else { selectedSortCourse = lastSession.courseId; startSortGame(lastSession.isWeak); }
+    };
+
+    KokushiModule.init();
+    renderStartScreen();
+  </script>
+</body>
+</html>
